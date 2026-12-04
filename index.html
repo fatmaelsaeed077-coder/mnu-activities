@@ -109,7 +109,7 @@ header{position:relative}
 .avg{display:grid;grid-template-columns:minmax(120px,1.4fr) 50px 2fr;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--bd)}
 details.cm{margin:6px 0}details.cm summary{cursor:pointer;font-weight:700}.cm div{padding:4px 0;border-bottom:1px dashed var(--bd);font-size:14px}
 @media (max-width:560px){.hd img{width:46px;height:46px}.hd h1{font-size:16px}.hd .sub{display:none}}
-</style>
+.gal .ph{position:relative}.gal .ph button{padding:2px 8px;font-size:12px;margin-top:2px}</style>
 </head>
 <body>
 <header><button class="tg noprint" id="tg" onclick="toggleTheme()">🌓</button><div class="hd"><div><img src="data:image/jpeg;base64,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" alt="كلية الصيدلة"><div class="lg">كلية الصيدلة</div></div>
@@ -117,238 +117,42 @@ details.cm{margin:6px 0}details.cm summary{cursor:pointer;font-weight:700}.cm di
 <div><img src="data:image/jpeg;base64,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" alt="جامعة المنصورة الأهلية"><div class="lg">جامعة المنصورة الأهلية</div></div></div></header>
 <div class="w" id="app"></div>
 <script>
-const K='sa_data_v4';
-const PAT=`<div class="pat"><div class="t">تحت رعاية</div><div class="g">
-<div class="p"><b>أ.د. محمد عبدالعظيم</b><span>رئيس الجامعة</span></div>
-<div class="p"><b>أ.د. منال عيد</b><span>عميد كلية الصيدلة</span></div>
-<div class="p"><b>أ.د. محمد أسعد</b><span>منسق الشؤون الأكاديمية</span></div>
-<div class="p"><b>أ.م.د. أحمد السعيد البرماوي</b><span>منسق الأنشطة الطلابية</span></div></div></div>`;
+const SB_URL='https://ovroycghkdsrivecyxnr.supabase.co';
+const SB_KEY='sb_publishable_tA4kw7G1P4NRKqLe488Brw_N1HU3eWb';
+const FAIL=Symbol('fail');
+async function rpc(fn,args){
+ let r;try{r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify(args||{})})}catch(e){throw new Error('تعذّر الاتصال بالإنترنت، جرّب تاني')}
+ const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+ if(!r.ok)throw new Error((j&&j.message)||'حصل خطأ في الخادم، جرّب تاني');return j}
+async function call(fn,args){try{return await rpc(fn,args)}catch(e){alert(e.message);return FAIL}}
+
 const COMMS=['لجنة أسر طلابية','لجنة علمية','لجنة ثقافية','لجنة فنية','لجنة جوالة','لجنة اجتماعية ورحلات','لجنة رياضية'];
-let cf='';
-const seed=()=>({acts:[],students:[],surveys:[]});
-let D;try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
-if(!D||!D.acts)D=seed();
-if(!D.surveys)D.surveys=[];
-D.acts.forEach(x=>{x.apps=x.apps||{};x.sel=x.sel||[];x.mem=x.mem||{};x.final=!!x.final});
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){alert('مساحة التخزين ممتلئة، جرّبي صور أصغر')}};
-let role=null,tab='acts',me=null;
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const stu=c=>D.students.find(s=>s.code===c);
-
 const ICONS=['👥','🔬','📚','🎨','⛺','🚌','⚽'];
-function homeHtml(){
- const today=new Date().toISOString().slice(0,10);
- const att=D.acts.reduce((n,x)=>n+x.att.length,0);
- const up=D.acts.filter(x=>x.date>=today).sort((a,b)=>a.date<b.date?-1:1).slice(0,3);
- const role=(k,ic,t,d,lock)=>`<div class="rc" tabindex="0" role="button" onclick="go('${k}')" onkeydown="if(event.key==='Enter')go('${k}')">${lock?'<span class="lk">🔒 بكود دخول</span>':''}<div class="ic">${ic}</div><b>${t}</b><div class="d">${d}</div><span class="go">ادخل ←</span></div>`;
- return `<div class="hero"><span class="dc">✨</span><span class="dc">🏆</span><span class="dc">⭐</span><span class="dc">🎉</span>
- <h2>كل نشاط يصنع <em>بصمتك</em>،<br>وكل بصمة تستحق التكريم ✨</h2>
- <p>منصة واحدة لتسجيل أنشطة لجان الكلية، متابعة الحضور، ولوحة شرف تكرّم أنشط الطلبة في نهاية كل ترم.</p>
- <div class="hs"><div><b>${D.acts.length}</b><span>نشاط</span></div><div><b>${D.students.length}</b><span>طالب مشارك</span></div><div><b>${att}</b><span>حضور مسجّل</span></div></div></div>`
- +PAT+
- `<div class="rl">${role('student','🎓','أنا طالب','سجّل في الأنشطة، اجمع النقاط، وتابع ترتيبك في لوحة الشرف',false)}${role('org','📋','منظم لجنة','أنشئ الأنشطة، سجّل الحضور، وارفع صور الفعاليات',true)}${role('admin','📊','مسؤول','تقارير شاملة، صور الفعاليات، وقائمة المكرّمين',true)}</div>`
- +(up.length?`<div class="sec">أنشطة قادمة</div><div class="up">${up.map(x=>`<div class="u" onclick="go('student')"><b>${ICONS[COMMS.indexOf(x.committee)]||'📌'} ${esc(x.name)}</b><span>${esc(x.committee)}</span><span>📅 ${esc(x.date)} · 📍 ${esc(x.place)}</span></div>`).join('')}</div>`:'')
- +`<div class="sec">لجان الأنشطة</div><div class="ch">${COMMS.map((c,i)=>`<span>${ICONS[i]} ${c.replace('لجنة ','')}</span>`).join('')}</div>`}
-
-let svAct=null,svf='',applyAct=null;
+const LEVELS=['الأول','الثاني','الثالث','الرابع','الخامس','مانشستر مستوى أول','مانشستر مستوى ثاني'];
+const CMS=['الأسر الطلابية','اللجنة العلمية','اللجنة الرياضية','لجنة الجوالة','اللجنة الفنية','اللجنة الاجتماعية والرحلات','اللجنة الثقافية','PSA','MPP','لا يوجد'];
 const SC=['ممتاز','جيد جدًا','مقبول','ضعيف','ضعيف جدًا'];
 const ASP=['التنظيم العام للفعالية','الالتزام بالمواعيد','تعاون فريق التنظيم مع الحضور','ملاءمة مكان الفعالية','جودة المحتوى المقدم','تنوع الفقرات والأنشطة','مدى التفاعل والمشاركة','مدى الاستفادة من الفعالية'];
 const SAT=['إلى أي مدى حققت الفعالية توقعاتك؟','ما مدى رضاك عن الفعالية بشكل عام؟','هل ترغب في حضور فعاليات أخرى ينظمها النشاط الطلابي؟','هل تنصح زملاءك بحضور فعالياتنا القادمة؟'];
 const YN=['بالتأكيد','ربما','لا'];
 const HOW=['Facebook','Telegram','أصدقائك','فريق النشاط الطلابي'];
 const TXT=['ما أكثر جانب أعجبك في الفعالية؟','ما أبرز الصعوبات أو المشكلات التي واجهتك أثناء الفعالية؟','ما الجوانب التي تقترح تحسينها في الفعاليات القادمة؟'];
-const hasSv=(id)=>D.surveys.some(v=>v.actId===id&&v.code===me);
-function svBtn(x){if(!x.att.includes(me))return '';return hasSv(x.id)?'<span class="tag">✔ تم تقييم النشاط</span>':`<button class="s" onclick="openSurvey(${x.id})">📝 قيّم النشاط</button>`}
-function openSurvey(id){svAct=id;tab='survey';render()}
-function closeSurvey(){svAct=null;tab='mine';render()}
-function vSurvey(){
- const x=D.acts.find(a=>a.id===svAct),s=stu(me);
- if(!x||!s){svAct=null;tab='mine';return render()}
- const radios=(name,list)=>`<div class="opts">${list.map((o,i)=>`<label><input type="radio" name="${name}" value="${i}">${o}</label>`).join('')}</div>`;
- $('#v').innerHTML=`<div class="card"><h2>📝 استمارة تقييم الفعاليات والأنشطة الطلابية</h2>
- <p class="mu">نسعد بمشاركتكم في فعالياتنا الطلابية، ونسعى دائمًا لتقديم تجربة أفضل وأكثر فائدة. نرجو منكم تخصيص بضع دقائق لتقييم الفعالية والإجابة عن الأسئلة التالية بكل شفافية وموضوعية، حيث تساعدنا آراؤكم ومقترحاتكم على تطوير وتنظيم الفعاليات القادمة. شكرًا لمشاركتكم ووقتكم! 💗</p>
- <div class="mu">الاسم: <b>${esc(s.name)}</b> · ID: <b>${esc(s.code)}</b> · المستوى: <b>${esc(s.fac)}</b></div>
- <div class="mu">الفاعلية: <b>${esc(x.name)}</b> · تاريخها: <b>${esc(x.date)}</b></div></div>
- <div class="q"><h3>الإيميل <span class="req">*</span></h3><input id="em" type="email" placeholder="example@mansnu.edu.eg" inputmode="email"></div>
- <div class="q"><h3>كيف عرفت بالفاعلية؟ <span class="req">*</span></h3><div class="opts">${HOW.map(o=>`<label><input type="radio" name="how" value="${o}">${o}</label>`).join('')}<label><input type="radio" name="how" value="__other">أخرى</label></div><input id="ho" placeholder="اذكر المصدر (لو اخترت أخرى)"></div>
- <div class="q"><h3>يرجى تقييم الجوانب التالية من الفعالية <span class="req">*</span></h3>${ASP.map((a,i)=>`<div class="asp"><b>${a}</b>${radios('a'+i,SC)}</div>`).join('')}</div>
- <div class="q"><h3>الرضا والانطباع العام <span class="req">*</span></h3>${SAT.map((a,i)=>`<div class="asp"><b>${a}</b>${radios('s'+i,YN)}</div>`).join('')}</div>
- ${TXT.map((t,i)=>`<div class="q"><h3>${t} <span class="req">*</span></h3><textarea id="t${i}" rows="3" placeholder="إجابتك"></textarea></div>`).join('')}
- <div class="row"><button onclick="submitSv()">إرسال التقييم</button><button class="s" onclick="closeSurvey()">إلغاء</button></div>`}
-function submitSv(){
- const x=D.acts.find(a=>a.id===svAct),s=stu(me);if(!x||!s)return;
- if(hasSv(x.id))return alert('تم تقييم هذا النشاط من قبل');
- const em=$('#em').value.trim();if(!/^\S+@\S+\.\S+$/.test(em))return alert('اكتب إيميل صحيح');
- const hw=document.querySelector('input[name=how]:checked');if(!hw)return alert('اختر كيف عرفت بالفاعلية');
- let how=hw.value,ho='';if(how==='__other'){ho=$('#ho').value.trim();if(!ho)return alert('اذكر المصدر');how='أخرى'}
- const asp=[],sat=[],txt=[];
- for(let i=0;i<ASP.length;i++){const c=document.querySelector('input[name=a'+i+']:checked');if(!c)return alert('قيّم: '+ASP[i]);asp.push(+c.value)}
- for(let i=0;i<SAT.length;i++){const c=document.querySelector('input[name=s'+i+']:checked');if(!c)return alert('أجب عن: '+SAT[i]);sat.push(+c.value)}
- for(let i=0;i<TXT.length;i++){const t=$('#t'+i).value.trim();if(!t)return alert('اكتب إجابة: '+TXT[i]);txt.push(t)}
- D.surveys.push({id:Date.now(),actId:x.id,code:me,name:s.name,fac:s.fac,email:em,ts:new Date().toISOString().slice(0,10),how,ho,asp,sat,txt});
- save();svAct=null;tab='mine';render();alert('شكرًا لك! تم إرسال تقييمك ✔')}
-const avgOf=a=>a.length?a.reduce((n,v)=>n+v,0)/a.length:0;
-function setSvf(v){svf=v;render()}
-function vSv(){
- const rows=D.surveys.filter(v=>!svf||String(v.actId)===svf);
- const an=id=>esc(D.acts.find(a=>a.id===id)?.name||'—');
- let h=`<div class="card noprint"><select onchange="setSvf(this.value)"><option value="">كل الأنشطة</option>${D.acts.map(a=>`<option value="${a.id}" ${String(a.id)===svf?'selected':''}>${esc(a.name)} (${D.surveys.filter(v=>v.actId===a.id).length})</option>`).join('')}</select></div>`;
- h+=`<div class="pr">نتائج استبيانات تقييم الأنشطة${svf?' — '+an(+svf):''} — ${new Date().toISOString().slice(0,10)}</div>`;
- if(!rows.length){$('#v').innerHTML=h+'<div class="card"><p class="mu">لا توجد تقييمات بعد. الطالب بيظهر له زرار «قيّم النشاط» بعد تسجيل حضوره.</p></div>';return}
- const sc=rows.map(v=>avgOf(v.asp.map(i=>5-i)));const overall=avgOf(sc);
- const sure=Math.round(rows.filter(v=>v.sat[1]===0).length/rows.length*100);
- h+=`<div class="stats"><div class="stat"><b>${rows.length}</b>تقييم</div><div class="stat"><b>${overall.toFixed(1)}/5</b>متوسط التقييم</div><div class="stat"><b>${sure}%</b>راضون بالتأكيد</div></div>`;
- h+=`<div class="card"><h2>تقييم الجوانب</h2>${ASP.map((a,i)=>{const m=avgOf(rows.map(v=>5-v.asp[i]));return `<div class="avg"><span>${a}</span><b>${m.toFixed(1)}</b><div class="bar"><i style="width:${m/5*100}%"></i></div></div>`}).join('')}</div>`;
- h+=`<div class="card tw"><h2>الرضا والانطباع العام</h2><table><tr><th>السؤال</th>${YN.map(y=>`<th>${y}</th>`).join('')}</tr>${SAT.map((q,i)=>`<tr><td>${q}</td>${YN.map((y,j)=>`<td>${rows.filter(v=>v.sat[i]===j).length}</td>`).join('')}</tr>`).join('')}</table></div>`;
- const hc={};rows.forEach(v=>{const k=v.how==='أخرى'?'أخرى: '+v.ho:v.how;hc[k]=(hc[k]||0)+1});
- h+=`<div class="card"><h2>كيف عرفوا بالفاعلية</h2>${Object.entries(hc).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div class="row"><span>${esc(k)}</span><b>${n}</b></div>`).join('')}</div>`;
- h+=`<div class="card"><h2>تعليقات الطلاب</h2>${TXT.map((t,i)=>`<details class="cm" ${i===2?'open':''}><summary>${t} (${rows.length})</summary>${rows.map(v=>`<div>${esc(v.txt[i])} <span class="mu">— ${esc(v.name)}${svf?'':' · '+an(v.actId)}</span></div>`).join('')}</details>`).join('')}</div>`;
- h+=`<div class="row noprint" style="justify-content:flex-start"><button onclick="printReport(false)">🖨 طباعة النتائج (فاتح)</button><button onclick="printReport(true)">🖨 طباعة (داكن)</button><button class="s" onclick="csvSv()">تحميل الردود (CSV)</button></div>`;
- $('#v').innerHTML=h}
-async function csvSv(){
- const rows=D.surveys.filter(v=>!svf||String(v.actId)===svf);
- const head=['النشاط','تاريخ الحدث','الاسم','ID','المستوى','الإيميل','كيف عرف',...ASP,...SAT,...TXT];
- const data=rows.map(v=>{const a=D.acts.find(z=>z.id===v.actId)||{};return [a.name||'',a.date||'',v.name,v.code,v.fac,v.email,v.how==='أخرى'?'أخرى: '+v.ho:v.how,...v.asp.map(i=>SC[i]),...v.sat.map(i=>YN[i]),...v.txt]});
- const out='﻿'+[head,...data].map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
- try{await saveFile('survey-responses.csv',out)}catch(e){alert('تعذّر التحميل')}}
-async function saveFile(filename,data){try{if(window.claude&&claude.use){const d=await claude.use('downloads');if(d){await d.save({filename,data});return}}}catch(e){}
- const b=new Blob([data],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-function render(){
- const a=$('#app');
- if(role==='student'&&!me){a.innerHTML=loginForm();return}
- if(!role&&pend){a.innerHTML=codeForm();return}
- if(!role){a.innerHTML=homeHtml();return}
- const T={student:[['acts','الأنشطة'],['mine','نقطي'],...(svAct?[['survey','الاستبيان']]:[]),...(applyAct?[['apply','التقديم']]:[]),['board','لوحة الشرف']],org:[['acts','الأنشطة'],['new','نشاط جديد'],['sv','الاستبيانات'],['board','لوحة الشرف']],admin:[['rep','التقارير'],['sv','الاستبيانات'],['board','لوحة الشرف']]}[role];
- if(!T.some(t=>t[0]===tab))tab=T[0][0];
- const names={student:'طالب',org:'منظم',admin:'مسؤول'};
- a.innerHTML=`<div class="top"><b>الدور: <span class="tag">${names[role]}</span></b><button class="s noprint" onclick="home()">تغيير الدور</button></div>
- <div class="tabs noprint">${T.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="setTab('${t[0]}')">${t[1]}</button>`).join('')}</div><div id="v"></div>`;
- ({acts:vActs,mine:vMine,board:vBoard,new:vNew,rep:vRep,sv:vSv,survey:vSurvey,apply:vApply})[tab]();
-}
-let pend=null,tries=0,lockUntil=0;
-function home(){role=null;pend=null;render()}
-function setTab(t){tab=t;render()}
-function setCf(v){cf=v;render()}
-const HASH={org:'c0633d42226ec95c14083ff9bad8e7339115307d033f89b6a6dc7d4d0839a748',admin:'acc491981952fb716d41499bf0c30f4f02abb64272998d74c6f82a225d21f122'};
-function go(r){if(r==='student'){role=r;tab='acts';try{me=localStorage.getItem('sa_me')}catch(e){}if(!stu(me)||!stu(me).email)me=null;render();return}pend=r;role=null;render()}
-function codeForm(){return `<div class="card"><h2>${pend==='admin'?'دخول المسؤولين':'دخول المنظمين'}</h2><p class="mu">اكتب كود الدخول الخاص بك. الكود بيتسلم من إدارة الأنشطة.</p><input id="cd" type="password" placeholder="كود الدخول" autocomplete="off"><div class="row" style="margin-top:8px"><button onclick="checkCode()">دخول</button><button class="s" onclick="home()">رجوع</button></div></div>`}
-async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-async function checkCode(){if(Date.now()<lockUntil)return alert('محاولات كتير غلط، استنى نص دقيقة وجرّب تاني');const v=$('#cd').value.trim();let h='';try{h=await sha(v)}catch(e){return alert('المتصفح لا يدعم التحقق من الكود')}
- if(h===HASH[pend]){role=pend;pend=null;tries=0;tab=role==='admin'?'rep':'acts';render()}else{tries++;if(tries>=3){lockUntil=Date.now()+30000;tries=0}alert('الكود غلط')}}
-const LEVELS=['الأول','الثاني','الثالث','الرابع','الخامس','مانشستر مستوى أول','مانشستر مستوى ثاني'];
-const CMS=['الأسر الطلابية','اللجنة العلمية','اللجنة الرياضية','لجنة الجوالة','اللجنة الفنية','اللجنة الاجتماعية والرحلات','اللجنة الثقافية','PSA','MPP','لا يوجد'];
-const isMemDecl=s=>!!s&&((s.cm||[]).some(c=>c!=='لا يوجد')||!!s.cmo);
-const memText=s=>[...((s&&s.cm)||[]),...((s&&s.cmo)?[s.cmo]:[])].join('، ')||'—';
-function loginForm(){return `<div class="card"><h2>تسجيل دخول الطالب</h2><p class="mu">املأ بياناتك مرة واحدة وهتدخل على طول، من غير باسورد</p>
-<input id="sn" placeholder="الاسم بالكامل"><input id="si" placeholder="الكود الجامعي (ID)" inputmode="numeric">
-<select id="sl"><option value="">المستوى الدراسي</option>${LEVELS.map(l=>`<option>${l}</option>`).join('')}</select>
-<input id="sp" placeholder="رقم التليفون" inputmode="tel"><input id="se" type="email" placeholder="الإيميل" inputmode="email">
-<div class="q"><h3>اللجنة الطلابية المنتمي إليها الطالب <span class="req">*</span></h3><div class="opts">${CMS.map(c=>`<label><input type="checkbox" name="cm" value="${c}">${c}</label>`).join('')}</div><input id="so" placeholder="لجنة أخرى (اختياري)"></div>
-<div class="row" style="margin-top:8px"><button onclick="enter()">دخول</button><button class="s" onclick="home()">رجوع</button></div></div>`}
-function enter(){const n=$('#sn').value.trim(),c=$('#si').value.trim(),l=$('#sl').value,p=$('#sp').value.trim().replace(/\s/g,''),e=$('#se').value.trim(),o=$('#so').value.trim(),cm=[...document.querySelectorAll('input[name=cm]:checked')].map(i=>i.value);
- if(n.split(/\s+/).length<2)return alert('اكتب الاسم الثنائي على الأقل');if(!c)return alert('اكتب الكود الجامعي');if(!l)return alert('اختر المستوى الدراسي');if(!/^01[0-9]{9}$/.test(p))return alert('رقم التليفون لازم يكون 11 رقم ويبدأ بـ 01');if(!/^\S+@\S+\.\S+$/.test(e))return alert('اكتب إيميل صحيح');
- if(!cm.length&&!o)return alert('اختر اللجنة المنتمي إليها، أو اختر "لا يوجد"');if(cm.includes('لا يوجد')&&(cm.length>1||o))return alert('اخترت "لا يوجد" مع لجنة أخرى، راجع اختيارك');
- let s=stu(c);if(s){s.name=n;s.fac=l;s.phone=p;s.email=e;s.cm=cm;s.cmo=o}else D.students.push({code:c,name:n,fac:l,phone:p,email:e,cm:cm,cmo:o,pts:0});save();me=c;try{localStorage.setItem('sa_me',c)}catch(x){}render()}
-function logout(){me=null;try{localStorage.removeItem('sa_me')}catch(e){}render()}
-function vActs(){
- let h=`<div class="card"><select onchange="setCf(this.value)"><option value="">كل اللجان</option>${COMMS.map(c=>`<option ${c===cf?'selected':''}>${c}</option>`).join('')}</select></div>`;
- if(role==='student')h+=`<div class="card"><div class="row"><span>أهلًا ${esc(stu(me).name)} <span class="mu">${esc(me)}</span></span><button class="s" onclick="logout()">تغيير الطالب</button></div></div>`;
- h+=D.acts.filter(x=>!cf||x.committee===cf).map(x=>{
-  const reg=x.regs.includes(me),full=x.regs.length>=x.cap;
-  return `<div class="card"><div class="row"><b class="m1">${esc(x.name)}</b><span class="tag">${x.pts} نقطة</span></div>
-  <div class="mu">${esc(x.committee)} · ${esc(x.place)}</div><div class="mu">📢 تاريخ الإعلان: ${esc(x.ann||'—')} · 📅 تاريخ الحدث: ${esc(x.date)}</div><p>${esc(x.desc)}</p>
-  <div class="mu">المتقدمون: ${x.regs.length} · المقاعد: ${x.cap} · المقبولون: ${(x.sel||[]).length} · الحضور: ${x.att.length}</div>
-  ${role==='student'?applyBtn(x):''}
-  ${role==='student'?svBtn(x):''}${role==='org'?orgTools(x):''}
-  ${x.photos.length?`<div class="gal">${x.photos.map(p=>`<img src="${p}" alt="صورة النشاط">`).join('')}</div>`:''}</div>`}).join('');
- $('#v').innerHTML=h||'<p class="mu">لا توجد أنشطة بعد</p>';
-}
-function memOf(x,c){return x.mem&&(c in x.mem)?x.mem[c]:isMemDecl(stu(c))}
-function selStats(x){const sel=x.sel||[];const m=sel.filter(c=>memOf(x,c)).length;return{t:sel.length,m:m,n:sel.length-m}}
-function selToggle(id,c,on){const x=D.acts.find(a=>a.id===id);x.sel=x.sel||[];const has=x.sel.includes(c);
- if(on&&!has){if(x.sel.length>=x.cap){render();return alert('وصلت للحد الأقصى للمقاعد')}x.sel.push(c)}
- if(!on&&has){x.sel=x.sel.filter(z=>z!==c);if(x.att.includes(c))mark(id,c,false)}save();render()}
-function setMem(id,c,v){const x=D.acts.find(a=>a.id===id);x.mem=x.mem||{};x.mem[c]=v==='1';save();render()}
-function finalizeSel(id){const x=D.acts.find(a=>a.id===id);const st=selStats(x);
- if(!st.t)return alert('اختر طلاب أولًا');if(st.t>x.cap)return alert('عدد المختارين أكبر من المقاعد');
- if(st.m!==st.n)return alert('لازم 50% أعضاء لجان و50% غير أعضاء بنفس العدد. المختار حاليًا: '+st.m+' أعضاء و'+st.n+' غير أعضاء');
- x.final=true;save();render()}
-function reopenSel(id){const x=D.acts.find(a=>a.id===id);x.final=false;save();render()}
-function orgTools(x){
- let h='';const st=selStats(x);
- if(!x.final){
-  const ok=st.t>0&&st.m===st.n&&st.t<=x.cap;
-  h+=`<h2>المتقدمون (${x.regs.length})</h2><div class="mu">المقاعد: ${x.cap} · المختار: ${st.t} (أعضاء لجان: ${st.m} · غير أعضاء: ${st.n})</div>
-  <div class="mu">${ok?'✔ التوزيع 50% / 50% — تقدر تعتمد الاختيار':'⚠ لازم تختار نفس العدد من أعضاء اللجان ومن غير الأعضاء (50% / 50%)'}</div>`;
-  h+=x.regs.length?x.regs.map(c=>{const s=stu(c)||{name:c};const a=(x.apps||{})[c]||{};const on=(x.sel||[]).includes(c);const m=memOf(x,c);
-   return `<div class="card"><label class="row"><span><b>${esc(s.name)}</b> <span class="mu">${esc(c)} · ${esc(s.fac||'')}</span></span><input type="checkbox" style="width:auto" ${on?'checked':''} ${(!on&&st.t>=x.cap)?'disabled':''} onchange="selToggle(${x.id},'${c}',this.checked)"></label>
-   <div class="mu">📞 ${esc(s.phone||'—')} · ✉ ${esc(s.email||'—')}</div>
-   <div class="mu">اللجان المصرّح بها: ${esc(memText(s))}</div>
-   <div class="mu">آخر نشاط: ${esc(a.last||'—')} (${esc(a.lastDate||'—')})</div>
-   <div class="row"><span class="mu">التصنيف:</span><select style="width:auto" onchange="setMem(${x.id},'${c}',this.value)"><option value="1" ${m?'selected':''}>عضو لجنة</option><option value="0" ${!m?'selected':''}>غير عضو</option></select></div></div>`}).join(''):'<div class="mu">لا يوجد متقدمون بعد</div>';
-  h+=`<button ${ok?'':'disabled'} onclick="finalizeSel(${x.id})">اعتماد الاختيار</button>`;
- }else{
-  h+=`<h2>المقبولون وتسجيل الحضور (${st.t})</h2><div class="mu">أعضاء لجان: ${st.m} · غير أعضاء: ${st.n}</div>`;
-  h+=x.sel.map(c=>`<label class="row"><span>${esc(stu(c)?.name||c)} <span class="mu">${esc(c)} · ${memOf(x,c)?'عضو لجنة':'غير عضو'}</span></span><input type="checkbox" style="width:auto" ${x.att.includes(c)?'checked':''} onchange="mark(${x.id},'${c}',this.checked)"></label>`).join('');
-  h+=`<button class="s" onclick="reopenSel(${x.id})">تعديل الاختيار</button>`;
- }
- return h+`<h2>رفع صور</h2><input type="file" accept="image/*" multiple onchange="upl(${x.id},this.files)">`;
-}
-function applyBtn(x){const reg=x.regs.includes(me),acc=(x.sel||[]).includes(me);
- if(x.final)return acc?'<span class="tag">✔ تم قبولك في النشاط</span>':(reg?'<span class="tag">لم يتم اختيارك هذه المرة</span>':'<span class="tag">انتهى التقديم</span>');
- return reg?`<span class="tag">تم التقديم — قيد المراجعة</span> <button class="s" onclick="cancelApply(${x.id})">إلغاء التقديم</button>`:`<button onclick="openApply(${x.id})">قدّم الآن</button>`}
-function openApply(id){applyAct=id;tab='apply';render()}
-function closeApply(){applyAct=null;tab='acts';render()}
-function cancelApply(id){const x=D.acts.find(a=>a.id===id);if(x.final)return;x.regs=x.regs.filter(c=>c!==me);x.sel=(x.sel||[]).filter(c=>c!==me);if(x.apps)delete x.apps[me];save();render()}
-function vApply(){const x=D.acts.find(a=>a.id===applyAct),s=stu(me);
- if(!x||!s){applyAct=null;tab='acts';return render()}
- $('#v').innerHTML=`<div class="card"><h2>📝 فورم موحد للمشاركة في الأنشطة</h2>
- <div class="mu">النشاط: <b>${esc(x.name)}</b> · ${esc(x.committee)} · 📅 ${esc(x.date)}</div>
- <div class="mu">الاسم: <b>${esc(s.name)}</b> · ID: <b>${esc(s.code)}</b> · المستوى: <b>${esc(s.fac)}</b></div>
- <div class="mu">الهاتف: <b>${esc(s.phone)}</b> · الإيميل: <b>${esc(s.email)}</b></div>
- <div class="mu">اللجان: <b>${esc(memText(s))}</b></div></div>
- <div class="q"><h3>اسم آخر نشاط تمت المشاركة فيه <span class="req">*</span></h3><p class="mu">(في حالة أنه لم تتم المشاركة من قبل اكتب لا يوجد)</p><input id="la"></div>
- <div class="q"><h3>تاريخه <span class="req">*</span></h3><input id="ld" placeholder="مثال: 2026-11-20 (أو اكتب لا يوجد)"></div>
- <div class="row"><button onclick="submitApply()">إرسال التقديم</button><button class="s" onclick="closeApply()">إلغاء</button></div>`}
-function submitApply(){const x=D.acts.find(a=>a.id===applyAct);if(!x||x.final)return;
- const la=$('#la').value.trim(),ld=$('#ld').value.trim();if(!la)return alert('اكتب اسم آخر نشاط (أو لا يوجد)');if(!ld)return alert('اكتب التاريخ (أو لا يوجد)');
- if(!x.regs.includes(me))x.regs.push(me);x.apps=x.apps||{};x.apps[me]={last:la,lastDate:ld,ts:new Date().toISOString().slice(0,10)};
- save();applyAct=null;tab='acts';render();alert('تم إرسال تقديمك ✔ هتعرف نتيجة الاختيار من صفحة الأنشطة')}
-async function csvStu(){
- const head=['الاسم','ID','المستوى','الهاتف','الإيميل','اللجان','النقط'];
- const out='﻿'+[head,...D.students.map(s=>[s.name,s.code,s.fac,s.phone||'',s.email||'',memText(s),s.pts])].map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
- try{await saveFile('students.csv',out)}catch(e){alert('تعذّر التحميل')}}
-function reg(id){const x=D.acts.find(a=>a.id===id);const i=x.regs.indexOf(me);i>=0?x.regs.splice(i,1):x.regs.push(me);save();render()}
-function mark(id,c,on){const x=D.acts.find(a=>a.id===id),s=stu(c);const has=x.att.includes(c);
- if(on&&!has){x.att.push(c);s.pts+=x.pts}if(!on&&has){x.att=x.att.filter(z=>z!==c);s.pts-=x.pts}save();render()}
-function upl(id,files){const x=D.acts.find(a=>a.id===id);let n=files.length;
- [...files].forEach(f=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,600/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);x.photos.push(c.toDataURL('image/jpeg',.6));if(--n===0){save();render()}};im.src=r.result};r.readAsDataURL(f)})}
-function vMine(){const s=stu(me);const mine=D.acts.filter(a=>a.regs.includes(me));
- const rank=[...D.students].sort((a,b)=>b.pts-a.pts).findIndex(z=>z.code===me)+1;
- $('#v').innerHTML=`<div class="stats"><div class="stat"><b>${s.pts}</b>نقطة</div><div class="stat"><b>${rank}</b>ترتيبك</div><div class="stat"><b>${D.acts.filter(a=>a.att.includes(me)).length}</b>أنشطة حضرتيها</div></div>
- <h2>أنشطتي</h2>${mine.map(a=>`<div class="card row"><span>${esc(a.name)} <span class="mu">${esc(a.date)}</span></span><span class="tag">${a.att.includes(me)?'حضرتِ ✔':(a.sel||[]).includes(me)?'مقبول ✔':a.final?'لم يتم الاختيار':'قيد المراجعة'}</span>${svBtn(a)}</div>`).join('')||'<p class="mu">لسه مسجلتيش في نشاط</p>'}`}
-function vBoard(){const b=[...D.students].sort((a,b)=>b.pts-a.pts);
- $('#v').innerHTML=`<div class="card"><h2>🏆 لوحة الشرف</h2>${b.map((s,i)=>`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--bd)"><span class="m1">${['🥇','🥈','🥉'][i]||i+1} ${esc(s.name)} <span class="mu">${esc(s.fac)}</span></span><b>${s.pts}</b></div>`).join('')}
- <p class="mu">أعلى 3 طلاب يتم تكريمهم في نهاية الترم</p></div>`}
-function vNew(){$('#v').innerHTML=`<div class="card"><h2>إنشاء نشاط</h2>
- <input id="n" placeholder="اسم النشاط"><select id="c">${COMMS.map(c=>`<option>${c}</option>`).join('')}</select><label class="mu">تاريخ الإعلان</label><input id="an" type="date"><label class="mu">تاريخ الحدث</label><input id="d" type="date"><input id="p" placeholder="المكان">
- <input id="k" type="number" placeholder="عدد المقاعد (المقبولين)" value="30"><input id="t" type="number" placeholder="نقط الحضور" value="10">
- <textarea id="e" rows="3" placeholder="الوصف"></textarea><button onclick="addAct()">حفظ النشاط</button></div>`}
-function addAct(){const n=$('#n').value.trim();if(!n)return alert('اكتبي اسم النشاط');
- D.acts.push({id:Date.now(),name:n,committee:$('#c').value||'—',ann:$('#an').value||new Date().toISOString().slice(0,10),date:$('#d').value||'—',place:$('#p').value||'—',cap:+$('#k').value||30,desc:$('#e').value,pts:+$('#t').value||10,regs:[],att:[],photos:[],apps:{},sel:[],mem:{},final:false});save();tab='acts';render()}
-function vRep(){
- const tr=D.acts.reduce((a,x)=>a+x.regs.length,0),ta=D.acts.reduce((a,x)=>a+x.att.length,0);
- const bc={};COMMS.forEach(c=>bc[c]=0);D.acts.forEach(x=>bc[x.committee]=(bc[x.committee]||0)+x.att.length);
- const top=Object.entries(bc).sort((a,b)=>b[1]-a[1])[0];
- $('#v').innerHTML=`<div class="pr">تقرير الأنشطة الطلابية — ${new Date().toISOString().slice(0,10)}</div><div class="stats"><div class="stat"><b>${D.acts.length}</b>نشاط</div><div class="stat"><b>${tr}</b>تسجيلات</div><div class="stat"><b>${tr?Math.round(ta/tr*100):0}%</b>نسبة الحضور</div><div class="stat"><b style="font-size:16px">${top?esc(top[0]):'—'}</b>أنشط لجنة</div></div>
- <div class="card tw"><table><tr><th>النشاط</th><th>اللجنة</th><th>تاريخ الإعلان</th><th>تاريخ الحدث</th><th>متقدمون</th><th>مقبولون</th><th>حضور</th></tr>${D.acts.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.committee)}</td><td>${esc(x.ann||'—')}</td><td>${esc(x.date)}</td><td>${x.regs.length}</td><td>${(x.sel||[]).length}</td><td>${x.att.length}</td></tr>`).join('')}</table></div>
- <div class="card tw"><h2>حسب اللجنة</h2><table><tr><th>اللجنة</th><th>أنشطة</th><th>مسجلون</th><th>حضور</th></tr>${COMMS.map(c=>{const a=D.acts.filter(x=>x.committee===c);return `<tr><td>${c}</td><td>${a.length}</td><td>${a.reduce((n,x)=>n+x.regs.length,0)}</td><td>${bc[c]}</td></tr>`}).join('')}</table></div>
- ${D.acts.filter(x=>x.photos.length).map(x=>`<div class="card"><b>صور: ${esc(x.name)}</b><div class="gal">${x.photos.map(p=>`<img src="${p}" alt="">`).join('')}</div></div>`).join('')}
- <div class="card"><h2>🎖 المكرّمون</h2>${[...D.students].sort((a,b)=>b.pts-a.pts).slice(0,3).map((s,i)=>`<div>${['🥇','🥈','🥉'][i]} ${esc(s.name)} — ${s.pts} نقطة</div>`).join('')}</div>
- <div class="card tw"><h2>الطلاب المسجلون (${D.students.length})</h2><table><tr><th>الاسم</th><th>الكود</th><th>المستوى</th><th>التليفون</th><th>الإيميل</th><th>اللجان</th><th>النقط</th></tr>${D.students.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.code)}</td><td>${esc(s.fac)}</td><td>${esc(s.phone||'')}</td><td>${esc(s.email||'')}</td><td>${esc(memText(s))}</td><td>${s.pts}</td></tr>`).join('')}</table></div>
- <div class="row noprint" style="justify-content:flex-start"><button onclick="printReport(false)">🖨 طباعة التقرير (فاتح)</button><button onclick="printReport(true)">🖨 طباعة التقرير (داكن)</button><button class="s" onclick="dlReport()">تنزيل التقرير (HTML)</button><button class="s" onclick="csv()">تحميل الأنشطة (CSV)</button><button class="s" onclick="csvStu()">تحميل قاعدة الطلاب (CSV)</button></div>`}
+const PAT=`<div class="pat"><div class="t">تحت رعاية</div><div class="g">
+<div class="p"><b>أ.د. محمد عبدالعظيم</b><span>رئيس الجامعة</span></div>
+<div class="p"><b>أ.د. منال عيد</b><span>عميد كلية الصيدلة</span></div>
+<div class="p"><b>أ.د. محمد أسعد</b><span>منسق الشؤون الأكاديمية</span></div>
+<div class="p"><b>أ.م.د. أحمد السعيد البرماوي</b><span>منسق الأنشطة الطلابية</span></div></div></div>`;
 
+let role=null,tab='acts',me=null,pend=null,staff=null,ACTS=[],ST={},rt=0,cf='',svf='',svAct=null,applyAct=null,openAct=null,delArm=null;
+let APP={},PH={},phOpen={},STU=[],SVS=[];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const memText=s=>[...((s&&s.cm)||[]),...((s&&s.cmo)?[s.cmo]:[])].join('، ')||'—';
+const dv=d=>d?String(d):'—';
+const getCreds=()=>{try{const c=JSON.parse(localStorage.getItem('sa_me'));return c&&c.code&&c.phone?c:null}catch(e){return null}};
+const setCreds=c=>{try{localStorage.setItem('sa_me',JSON.stringify(c))}catch(e){}};
+const clearCreds=()=>{try{localStorage.removeItem('sa_me')}catch(e){}};
+
+/* ---------- theme / print / download ---------- */
 function curTheme(){return document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
 function applyTheme(t){document.documentElement.dataset.theme=t;const b=document.getElementById('tg');if(b)b.textContent=t==='dark'?'☀️ فاتح':'🌙 داكن'}
 function toggleTheme(){const t=curTheme()==='dark'?'light':'dark';applyTheme(t);try{localStorage.setItem('sa_theme',t)}catch(e){}}
@@ -356,16 +160,253 @@ function toggleTheme(){const t=curTheme()==='dark'?'light':'dark';applyTheme(t);
 function printReport(dark){const prev=curTheme();applyTheme(dark?'dark':'light');
  const back=()=>{applyTheme(prev);window.removeEventListener('afterprint',back)};window.addEventListener('afterprint',back);
  setTimeout(()=>{try{window.print()}catch(e){back();alert('الطباعة غير متاحة هنا، استخدمي زرار تنزيل التقرير')}},150)}
+async function saveFile(filename,data){
+ const b=new Blob([data],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 async function dlReport(){const c=document.createElement('div');c.innerHTML=$('#v').innerHTML;c.querySelectorAll('.noprint').forEach(e=>e.remove());
  const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');
  const hd=document.querySelector('header').cloneNode(true);hd.querySelectorAll('.noprint').forEach(e=>e.remove());
- const th=curTheme();
- const html='<!doctype html><html lang="ar" dir="rtl" data-theme="'+th+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تقرير الأنشطة الطلابية</title><style>'+css+'</style></head><body>'+hd.outerHTML+'<div class="w">'+c.innerHTML+'</div></body></html>';
- try{await saveFile('report.html',html)}catch(e){alert('تعذّر تنزيل التقرير')}}
-async function csv(){const rows=[['النشاط','اللجنة','تاريخ الإعلان','تاريخ الحدث','متقدمون','مقبولون','حضور'],...D.acts.map(x=>[x.name,x.committee,x.ann||'',x.date,x.regs.length,(x.sel||[]).length,x.att.length])];
- const data='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
- try{await saveFile('report.csv',data)}catch(e){}}
-render();
+ const html='<!doctype html><html lang="ar" dir="rtl" data-theme="'+curTheme()+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تقرير الأنشطة الطلابية</title><style>'+css+'</style></head><body>'+hd.outerHTML+'<div class="w">'+c.innerHTML+'</div></body></html>';
+ await saveFile('report.html',html)}
+const csvText=(rows)=>'﻿'+rows.map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+
+/* ---------- data loading ---------- */
+async function loadActs(){ACTS=(await rpc('list_activities'))||[]}
+async function loadStatus(){const s=await rpc('my_status',{p_code:me.code,p_phone:me.phone});ST={};((s&&s.items)||[]).forEach(i=>ST[i.act_id]=i);me.pts=s.pts;me.rank=s.rank}
+
+/* ---------- navigation ---------- */
+function home(){role=null;pend=null;staff=null;openAct=null;svAct=null;applyAct=null;try{sessionStorage.removeItem('sa_staff')}catch(e){}render()}
+function setTab(t){tab=t;render()}
+function setCf(v){cf=v;render()}
+async function go(r){
+ if(r==='student'){role='student';tab='acts';
+  if(!me){const c=getCreds();if(c){$('#app').innerHTML='<div class="mu">جارِ التحميل…</div>';try{me=await rpc('get_student',{p_code:c.code,p_phone:c.phone})}catch(e){clearCreds()}}}
+  render();return}
+ pend=r;role=null;render()}
+function codeForm(){return `<div class="card"><h2>${pend==='admin'?'دخول المسؤولين':'دخول المنظمين'}</h2><p class="mu">اكتب كود الدخول الخاص بك. الكود بيتسلم من إدارة الأنشطة.</p><input id="cd" type="password" placeholder="كود الدخول" autocomplete="off"><div class="row" style="margin-top:8px"><button onclick="checkCode()">دخول</button><button class="s" onclick="home()">رجوع</button></div></div>`}
+async function checkCode(){const v=$('#cd').value.trim();if(!v)return;
+ const ok=await call('verify_code',{p_role:pend,p_code:v});if(ok===FAIL)return;
+ if(ok===true){role=pend;staff=v;pend=null;try{sessionStorage.setItem('sa_staff',JSON.stringify({role,code:v}))}catch(e){}tab=role==='admin'?'rep':'acts';render()}
+ else alert('الكود غلط')}
+
+/* ---------- student login ---------- */
+function loginForm(){return `<div class="card"><h2>تسجيل دخول الطالب</h2><p class="mu">املأ بياناتك مرة واحدة وهتدخل على طول، من غير باسورد. رقم التليفون هو اللي بيأكد إنك صاحب الكود الجامعي.</p>
+<input id="sn" placeholder="الاسم بالكامل"><input id="si" placeholder="الكود الجامعي (ID)" inputmode="numeric">
+<select id="sl"><option value="">المستوى الدراسي</option>${LEVELS.map(l=>`<option>${l}</option>`).join('')}</select>
+<input id="sp" placeholder="رقم التليفون" inputmode="tel"><input id="se" type="email" placeholder="الإيميل" inputmode="email">
+<div class="q"><h3>اللجنة الطلابية المنتمي إليها الطالب <span class="req">*</span></h3><div class="opts">${CMS.map(c=>`<label><input type="checkbox" name="cm" value="${c}">${c}</label>`).join('')}</div><input id="so" placeholder="لجنة أخرى (اختياري)"></div>
+<div class="row" style="margin-top:8px"><button onclick="enter()">دخول</button><button class="s" onclick="home()">رجوع</button></div></div>`}
+async function enter(){const n=$('#sn').value.trim(),c=$('#si').value.trim(),l=$('#sl').value,p=$('#sp').value.trim().replace(/\s/g,''),e=$('#se').value.trim(),o=$('#so').value.trim(),cm=[...document.querySelectorAll('input[name=cm]:checked')].map(i=>i.value);
+ if(n.split(/\s+/).length<2)return alert('اكتب الاسم الثنائي على الأقل');if(!c)return alert('اكتب الكود الجامعي');if(!l)return alert('اختر المستوى الدراسي');if(!/^01[0-9]{9}$/.test(p))return alert('رقم التليفون لازم يكون 11 رقم ويبدأ بـ 01');if(!/^\S+@\S+\.\S+$/.test(e))return alert('اكتب إيميل صحيح');
+ if(!cm.length&&!o)return alert('اختر اللجنة المنتمي إليها، أو اختر "لا يوجد"');if(cm.includes('لا يوجد')&&(cm.length>1||o))return alert('اخترت "لا يوجد" مع لجنة أخرى، راجع اختيارك');
+ const r=await call('student_login',{p_code:c,p_name:n,p_level:l,p_phone:p,p_email:e,p_cm:cm,p_cmo:o});if(r===FAIL)return;
+ me=r;setCreds({code:c,phone:p});render()}
+function logout(){me=null;clearCreds();render()}
+
+/* ---------- home ---------- */
+function homeHtml(){
+ const today=new Date().toISOString().slice(0,10);
+ const ap=ACTS.reduce((n,x)=>n+x.applicants,0),at=ACTS.reduce((n,x)=>n+x.attended,0);
+ const up=ACTS.filter(x=>x.date&&x.date>=today).sort((a,b)=>a.date<b.date?-1:1).slice(0,3);
+ const rl=(k,ic,t,d,lock)=>`<div class="rc" tabindex="0" role="button" onclick="go('${k}')" onkeydown="if(event.key==='Enter')go('${k}')">${lock?'<span class="lk">🔒 بكود دخول</span>':''}<div class="ic">${ic}</div><b>${t}</b><div class="d">${d}</div><span class="go">ادخل ←</span></div>`;
+ return `<div class="hero"><span class="dc">✨</span><span class="dc">🏆</span><span class="dc">⭐</span><span class="dc">🎉</span>
+ <h2>كل نشاط يصنع <em>بصمتك</em>،<br>وكل بصمة تستحق التكريم ✨</h2>
+ <p>منصة واحدة لتسجيل أنشطة لجان الكلية، متابعة الحضور، ولوحة شرف تكرّم أنشط الطلبة في نهاية كل ترم.</p>
+ <div class="hs"><div><b>${ACTS.length}</b><span>نشاط</span></div><div><b>${ap}</b><span>تقديم</span></div><div><b>${at}</b><span>حضور مسجّل</span></div></div></div>`
+ +PAT+
+ `<div class="rl">${rl('student','🎓','أنا طالب','سجّل في الأنشطة، اجمع النقاط، وتابع ترتيبك في لوحة الشرف',false)}${rl('org','📋','منظم لجنة','أنشئ الأنشطة، اختر المشاركين، سجّل الحضور، وارفع صور الفعاليات',true)}${rl('admin','📊','مسؤول','تقارير شاملة، صور الفعاليات، وقائمة المكرّمين',true)}</div>`
+ +(up.length?`<div class="sec">أنشطة قادمة</div><div class="up">${up.map(x=>`<div class="u" onclick="go('student')"><b>${ICONS[COMMS.indexOf(x.committee)]||'📌'} ${esc(x.name)}</b><span>${esc(x.committee)}</span><span>📅 ${esc(dv(x.date))} · 📍 ${esc(x.place)}</span></div>`).join('')}</div>`:'')
+ +`<div class="sec">لجان الأنشطة</div><div class="ch">${COMMS.map((c,i)=>`<span>${ICONS[i]} ${c.replace('لجنة ','')}</span>`).join('')}</div>`}
+async function showHome(my){const a=$('#app');a.innerHTML=homeHtml();try{await loadActs();if(my===rt&&!role&&!pend)a.innerHTML=homeHtml()}catch(e){}}
+
+/* ---------- main render ---------- */
+function tabsFor(){
+ if(role==='student')return [['acts','الأنشطة'],['mine','نقطي'],...(svAct?[['survey','الاستبيان']]:[]),...(applyAct?[['apply','التقديم']]:[]),['board','لوحة الشرف']];
+ if(role==='org')return [['acts','الأنشطة'],['new','نشاط جديد'],['sv','الاستبيانات'],['board','لوحة الشرف']];
+ return [['rep','التقارير'],['sv','الاستبيانات'],['board','لوحة الشرف']]}
+function render(){
+ const a=$('#app');const my=++rt;
+ if(!role&&pend){a.innerHTML=codeForm();return}
+ if(role==='student'&&!me){a.innerHTML=loginForm();return}
+ if(!role){showHome(my);return}
+ const T=tabsFor();if(!T.some(t=>t[0]===tab))tab=T[0][0];
+ const names={student:'طالب',org:'منظم',admin:'مسؤول'};
+ a.innerHTML=`<div class="top"><b>الدور: <span class="tag">${names[role]}</span></b><span><button class="s noprint" onclick="render()">🔄 تحديث</button> <button class="s noprint" onclick="home()">تغيير الدور</button></span></div>
+ <div class="tabs noprint">${T.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="setTab('${t[0]}')">${t[1]}</button>`).join('')}</div><div id="v"><div class="mu">جارِ التحميل…</div></div>`;
+ const V={acts:vActs,mine:vMine,board:vBoard,new:vNew,rep:vRep,sv:vSv,survey:vSurvey,apply:vApply}[tab];
+ V().then(h=>{if(my===rt)$('#v').innerHTML=h}).catch(e=>{if(my===rt)$('#v').innerHTML=`<div class="card"><p>${esc(e.message||'حصل خطأ')}</p><button onclick="render()">إعادة المحاولة</button></div>`});
+}
+
+/* ---------- activities list ---------- */
+function stBtns(x){const st=ST[x.id];let h='';
+ if(x.final)h+=st?(st.selected?'<span class="tag">✔ تم قبولك في النشاط</span>':'<span class="tag">لم يتم اختيارك هذه المرة</span>'):'<span class="tag">انتهى التقديم</span>';
+ else h+=st?`<span class="tag">تم التقديم — قيد المراجعة</span> <button class="s" onclick="cancelApply(${x.id})">إلغاء التقديم</button>`:`<button onclick="openApply(${x.id})">قدّم الآن</button>`;
+ if(st&&st.attended)h+=st.surveyed?' <span class="tag">✔ تم تقييم النشاط</span>':` <button class="s" onclick="openSurvey(${x.id})">📝 قيّم النشاط</button>`;
+ return h}
+function card(x){
+ const gal=phOpen[x.id]&&PH[x.id]?`<div class="gal">${PH[x.id].map(p=>`<div class="ph"><img src="${esc(p.data)}" alt="صورة النشاط">${role==='org'?`<button class="s noprint" onclick="delPhoto(${p.id},${x.id})">حذف</button>`:''}</div>`).join('')}</div>`:'';
+ return `<div class="card"><div class="row"><b class="m1">${esc(x.name)}</b><span class="tag">${x.pts} نقطة</span></div>
+ <div class="mu">${esc(x.committee)} · ${esc(x.place)}</div>
+ <div class="mu">📢 تاريخ الإعلان: ${esc(dv(x.ann))} · 📅 تاريخ الحدث: ${esc(dv(x.date))}</div><p>${esc(x.desc)}</p>
+ <div class="mu">المتقدمون: ${x.applicants} · المقاعد: ${x.cap} · المقبولون: ${x.selected} · الحضور: ${x.attended}</div>
+ ${role==='student'?stBtns(x):''}${x.photos>0?` <button class="s" onclick="togglePh(${x.id})">📷 الصور (${x.photos})</button>`:''}${role==='org'?orgPanel(x):''}${gal}</div>`}
+function togglePh(id){phOpen[id]=!phOpen[id];render()}
+async function vActs(){
+ await loadActs();
+ if(role==='student')await loadStatus();
+ if(role==='org'&&openAct)APP[openAct]=(await rpc('org_applicants',{p_code:staff,p_act:openAct}))||[];
+ for(const id of Object.keys(phOpen)){if(phOpen[id]&&!PH[id])PH[id]=(await rpc('get_photos',{p_act:+id}))||[]}
+ let h=`<div class="card"><select onchange="setCf(this.value)"><option value="">كل اللجان</option>${COMMS.map(c=>`<option ${c===cf?'selected':''}>${c}</option>`).join('')}</select></div>`;
+ if(role==='student')h+=`<div class="card"><div class="row"><span>أهلًا ${esc(me.name)} <span class="mu">${esc(me.code)}</span></span><button class="s" onclick="logout()">تغيير الطالب</button></div></div>`;
+ const list=ACTS.filter(x=>!cf||x.committee===cf);
+ return h+(list.map(card).join('')||'<p class="mu">لا توجد أنشطة بعد</p>')}
+
+/* ---------- student apply / cancel ---------- */
+function openApply(id){applyAct=id;tab='apply';render()}
+function closeApply(){applyAct=null;tab='acts';render()}
+async function cancelApply(id){const r=await call('cancel_apply',{p_code:me.code,p_phone:me.phone,p_act:id});render()}
+async function vApply(){const x=ACTS.find(a=>a.id===applyAct);
+ if(!x){applyAct=null;tab='acts';setTimeout(render,0);return ''}
+ return `<div class="card"><h2>📝 فورم موحد للمشاركة في الأنشطة</h2>
+ <div class="mu">النشاط: <b>${esc(x.name)}</b> · ${esc(x.committee)} · 📅 ${esc(dv(x.date))}</div>
+ <div class="mu">الاسم: <b>${esc(me.name)}</b> · ID: <b>${esc(me.code)}</b> · المستوى: <b>${esc(me.level)}</b></div>
+ <div class="mu">الهاتف: <b>${esc(me.phone)}</b> · الإيميل: <b>${esc(me.email)}</b></div>
+ <div class="mu">اللجان: <b>${esc(memText(me))}</b></div></div>
+ <div class="q"><h3>اسم آخر نشاط تمت المشاركة فيه <span class="req">*</span></h3><p class="mu">(في حالة أنه لم تتم المشاركة من قبل اكتب لا يوجد)</p><input id="la"></div>
+ <div class="q"><h3>تاريخه <span class="req">*</span></h3><input id="ld" placeholder="مثال: 2026-11-20 (أو اكتب لا يوجد)"></div>
+ <div class="row"><button onclick="submitApply()">إرسال التقديم</button><button class="s" onclick="closeApply()">إلغاء</button></div>`}
+async function submitApply(){
+ const la=$('#la').value.trim(),ld=$('#ld').value.trim();if(!la)return alert('اكتب اسم آخر نشاط (أو لا يوجد)');if(!ld)return alert('اكتب التاريخ (أو لا يوجد)');
+ const r=await call('apply_act',{p_code:me.code,p_phone:me.phone,p_act:applyAct,p_last:la,p_last_date:ld});if(r===FAIL)return;
+ applyAct=null;tab='acts';render();alert('تم إرسال تقديمك ✔ هتعرف نتيجة الاختيار من صفحة الأنشطة')}
+
+/* ---------- student: my page / board ---------- */
+async function vMine(){
+ await loadActs();await loadStatus();
+ const mine=ACTS.filter(a=>ST[a.id]);const at=Object.values(ST).filter(s=>s.attended).length;
+ return `<div class="stats"><div class="stat"><b>${me.pts}</b>نقطة</div><div class="stat"><b>${me.rank}</b>ترتيبك</div><div class="stat"><b>${at}</b>أنشطة حضرتيها</div></div>
+ <h2>أنشطتي</h2>${mine.map(a=>{const s=ST[a.id];return `<div class="card row"><span>${esc(a.name)} <span class="mu">${esc(dv(a.date))}</span></span><span class="tag">${s.attended?'حضرتِ ✔':s.selected?'مقبول ✔':a.final?'لم يتم الاختيار':'قيد المراجعة'}</span>${s.attended?(s.surveyed?'<span class="tag">✔ تم التقييم</span>':`<button class="s" onclick="openSurvey(${a.id})">📝 قيّم النشاط</button>`):''}</div>`}).join('')||'<p class="mu">لسه مقدمتيش على نشاط</p>'}`}
+async function vBoard(){
+ const b=(await rpc('leaderboard'))||[];
+ return `<div class="card"><h2>🏆 لوحة الشرف</h2>${b.map((s,i)=>`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--bd)"><span class="m1">${['🥇','🥈','🥉'][i]||i+1} ${esc(s.name)} <span class="mu">${esc(s.level)}</span></span><b>${s.pts}</b></div>`).join('')||'<p class="mu">لا يوجد طلاب بعد</p>'}
+ <p class="mu">أعلى 3 طلاب يتم تكريمهم في نهاية الترم</p></div>`}
+
+/* ---------- survey (student) ---------- */
+function openSurvey(id){svAct=id;tab='survey';render()}
+function closeSurvey(){svAct=null;tab='mine';render()}
+async function vSurvey(){
+ const x=ACTS.find(a=>a.id===svAct);if(!x){svAct=null;tab='mine';setTimeout(render,0);return ''}
+ const radios=(name,list)=>`<div class="opts">${list.map((o,i)=>`<label><input type="radio" name="${name}" value="${i}">${o}</label>`).join('')}</div>`;
+ return `<div class="card"><h2>📝 استمارة تقييم الفعاليات والأنشطة الطلابية</h2>
+ <p class="mu">نسعد بمشاركتكم في فعالياتنا الطلابية، ونسعى دائمًا لتقديم تجربة أفضل وأكثر فائدة. نرجو منكم تخصيص بضع دقائق لتقييم الفعالية والإجابة عن الأسئلة التالية بكل شفافية وموضوعية، حيث تساعدنا آراؤكم ومقترحاتكم على تطوير وتنظيم الفعاليات القادمة. شكرًا لمشاركتكم ووقتكم! 💗</p>
+ <div class="mu">الاسم: <b>${esc(me.name)}</b> · ID: <b>${esc(me.code)}</b> · المستوى: <b>${esc(me.level)}</b></div>
+ <div class="mu">الفاعلية: <b>${esc(x.name)}</b> · تاريخها: <b>${esc(dv(x.date))}</b></div></div>
+ <div class="q"><h3>الإيميل <span class="req">*</span></h3><input id="em" type="email" value="${esc(me.email)}" inputmode="email"></div>
+ <div class="q"><h3>كيف عرفت بالفاعلية؟ <span class="req">*</span></h3><div class="opts">${HOW.map(o=>`<label><input type="radio" name="how" value="${o}">${o}</label>`).join('')}<label><input type="radio" name="how" value="__other">أخرى</label></div><input id="ho" placeholder="اذكر المصدر (لو اخترت أخرى)"></div>
+ <div class="q"><h3>يرجى تقييم الجوانب التالية من الفعالية <span class="req">*</span></h3>${ASP.map((a,i)=>`<div class="asp"><b>${a}</b>${radios('a'+i,SC)}</div>`).join('')}</div>
+ <div class="q"><h3>الرضا والانطباع العام <span class="req">*</span></h3>${SAT.map((a,i)=>`<div class="asp"><b>${a}</b>${radios('s'+i,YN)}</div>`).join('')}</div>
+ ${TXT.map((t,i)=>`<div class="q"><h3>${t} <span class="req">*</span></h3><textarea id="t${i}" rows="3" placeholder="إجابتك"></textarea></div>`).join('')}
+ <div class="row"><button onclick="submitSv()">إرسال التقييم</button><button class="s" onclick="closeSurvey()">إلغاء</button></div>`}
+async function submitSv(){
+ const em=$('#em').value.trim();if(!/^\S+@\S+\.\S+$/.test(em))return alert('اكتب إيميل صحيح');
+ const hw=document.querySelector('input[name=how]:checked');if(!hw)return alert('اختر كيف عرفت بالفاعلية');
+ let how=hw.value,ho='';if(how==='__other'){ho=$('#ho').value.trim();if(!ho)return alert('اذكر المصدر');how='أخرى'}
+ const asp=[],sat=[],txt=[];
+ for(let i=0;i<ASP.length;i++){const c=document.querySelector('input[name=a'+i+']:checked');if(!c)return alert('قيّم: '+ASP[i]);asp.push(+c.value)}
+ for(let i=0;i<SAT.length;i++){const c=document.querySelector('input[name=s'+i+']:checked');if(!c)return alert('أجب عن: '+SAT[i]);sat.push(+c.value)}
+ for(let i=0;i<TXT.length;i++){const t=$('#t'+i).value.trim();if(!t)return alert('اكتب إجابة: '+TXT[i]);txt.push(t)}
+ const r=await call('submit_survey',{p_code:me.code,p_phone:me.phone,p_act:svAct,p_email:em,p_how:how,p_how_other:ho,p_asp:asp,p_sat:sat,p_txt:txt});if(r===FAIL)return;
+ svAct=null;tab='mine';render();alert('شكرًا لك! تم إرسال تقييمك ✔')}
+
+/* ---------- organizer ---------- */
+function toggleAct(id){openAct=openAct===id?null:id;render()}
+async function selToggle(id,i,on){const s=(APP[id]||[])[i];if(s)await call('org_set_selected',{p_code:staff,p_act:id,p_student:s.code,p_on:on});render()}
+async function setMem(id,i,v){const s=(APP[id]||[])[i];if(s)await call('org_set_member',{p_code:staff,p_act:id,p_student:s.code,p_mem:v==='1'});render()}
+async function finalizeSel(id){const r=await call('org_finalize',{p_code:staff,p_act:id});render()}
+async function reopenSel(id){await call('org_reopen',{p_code:staff,p_act:id});render()}
+async function markAtt(id,i,on){const s=(APP[id]||[])[i];if(s)await call('org_set_attended',{p_code:staff,p_act:id,p_student:s.code,p_on:on});render()}
+function orgPanel(x){
+ if(openAct!==x.id)return ` <button class="s" onclick="toggleAct(${x.id})">⚙ إدارة النشاط</button>`;
+ const L=APP[x.id]||[];const sel=L.filter(s=>s.selected);const t=sel.length,m=sel.filter(s=>s.mem).length,n=t-m;
+ let h=` <button class="s" onclick="toggleAct(${x.id})">إغلاق الإدارة</button>`;
+ if(!x.final){
+  const ok=t>0&&m===n&&t<=x.cap;
+  h+=`<h2>المتقدمون (${L.length})</h2><div class="mu">المقاعد: ${x.cap} · المختار: ${t} (أعضاء لجان: ${m} · غير أعضاء: ${n})</div>
+  <div class="mu">${ok?'✔ التوزيع 50% / 50% — تقدر تعتمد الاختيار':'⚠ لازم تختار نفس العدد من أعضاء اللجان ومن غير الأعضاء (50% / 50%)'}</div>`;
+  h+=L.length?L.map((s,i)=>`<div class="card"><label class="row"><span><b>${esc(s.name)}</b> <span class="mu">${esc(s.code)} · ${esc(s.level)}</span></span><input type="checkbox" style="width:auto" ${s.selected?'checked':''} ${(!s.selected&&t>=x.cap)?'disabled':''} onchange="selToggle(${x.id},${i},this.checked)"></label>
+   <div class="mu">📞 ${esc(s.phone)} · ✉ ${esc(s.email)}</div>
+   <div class="mu">اللجان المصرّح بها: ${esc(memText(s))}</div>
+   <div class="mu">آخر نشاط: ${esc(s.last_act||'—')} (${esc(s.last_date||'—')})</div>
+   <div class="row"><span class="mu">التصنيف:</span><select style="width:auto" onchange="setMem(${x.id},${i},this.value)"><option value="1" ${s.mem?'selected':''}>عضو لجنة</option><option value="0" ${!s.mem?'selected':''}>غير عضو</option></select></div></div>`).join(''):'<div class="mu">لا يوجد متقدمون بعد</div>';
+  h+=`<button ${ok?'':'disabled'} onclick="finalizeSel(${x.id})">اعتماد الاختيار</button>`;
+ }else{
+  h+=`<h2>المقبولون وتسجيل الحضور (${t})</h2><div class="mu">أعضاء لجان: ${m} · غير أعضاء: ${n}</div>`;
+  h+=L.map((s,i)=>s.selected?`<label class="row"><span>${esc(s.name)} <span class="mu">${esc(s.code)} · ${s.mem?'عضو لجنة':'غير عضو'}</span></span><input type="checkbox" style="width:auto" ${s.attended?'checked':''} onchange="markAtt(${x.id},${i},this.checked)"></label>`:'').join('');
+  h+=`<button class="s" onclick="reopenSel(${x.id})">تعديل الاختيار</button>`;
+ }
+ h+=`<h2>رفع صور</h2><input type="file" accept="image/*" multiple onchange="upl(${x.id},this.files)">`;
+ h+=`<div style="margin-top:10px"><button class="s" onclick="delAct(${x.id})">${delArm===x.id?'⚠ اضغط تاني للتأكيد (الحذف نهائي)':'🗑 حذف النشاط'}</button></div>`;
+ return h}
+function delAct(id){if(delArm!==id){delArm=id;render();setTimeout(()=>{if(delArm===id){delArm=null;render()}},4000);return}
+ delArm=null;call('org_delete_activity',{p_code:staff,p_act:id}).then(()=>{openAct=null;render()})}
+function shrink(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,700/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.65))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(f)})}
+async function upl(id,files){for(const f of [...files]){try{const d=await shrink(f);await call('org_add_photo',{p_code:staff,p_act:id,p_data:d})}catch(e){alert('تعذّر رفع صورة')}}delete PH[id];phOpen[id]=true;render()}
+async function delPhoto(pid,aid){await call('org_delete_photo',{p_code:staff,p_id:pid});delete PH[aid];render()}
+async function vNew(){return `<div class="card"><h2>إنشاء نشاط</h2>
+ <input id="n" placeholder="اسم النشاط"><select id="c">${COMMS.map(c=>`<option>${c}</option>`).join('')}</select><label class="mu">تاريخ الإعلان</label><input id="an" type="date"><label class="mu">تاريخ الحدث</label><input id="d" type="date"><input id="p" placeholder="المكان">
+ <input id="k" type="number" placeholder="عدد المقاعد (المقبولين)" value="30"><input id="t" type="number" placeholder="نقط الحضور" value="10">
+ <textarea id="e" rows="3" placeholder="الوصف"></textarea><button onclick="addAct()">حفظ النشاط</button></div>`}
+async function addAct(){const n=$('#n').value.trim();if(!n)return alert('اكتبي اسم النشاط');
+ const r=await call('org_create_activity',{p_code:staff,p_name:n,p_committee:$('#c').value,p_ann:$('#an').value||null,p_ev:$('#d').value||null,p_place:$('#p').value,p_cap:+$('#k').value||30,p_desc:$('#e').value,p_pts:$('#t').value===''?10:+$('#t').value});
+ if(r===FAIL)return;tab='acts';render()}
+
+/* ---------- survey results (staff) ---------- */
+function setSvf(v){svf=v;render()}
+const avgOf=a=>a.length?a.reduce((n,v)=>n+v,0)/a.length:0;
+async function vSv(){
+ await loadActs();SVS=(await rpc('staff_surveys',{p_code:staff}))||[];
+ const rows=SVS.filter(v=>!svf||String(v.act_id)===svf);
+ const an=id=>esc((ACTS.find(a=>a.id===id)||{}).name||'—');
+ let h=`<div class="card noprint"><select onchange="setSvf(this.value)"><option value="">كل الأنشطة</option>${ACTS.map(a=>`<option value="${a.id}" ${String(a.id)===svf?'selected':''}>${esc(a.name)} (${SVS.filter(v=>v.act_id===a.id).length})</option>`).join('')}</select></div>`;
+ h+=`<div class="pr">نتائج استبيانات تقييم الأنشطة${svf?' — '+an(+svf):''} — ${new Date().toISOString().slice(0,10)}</div>`;
+ if(!rows.length)return h+'<div class="card"><p class="mu">لا توجد تقييمات بعد. الطالب بيظهر له زرار «قيّم النشاط» بعد تسجيل حضوره.</p></div>';
+ const overall=avgOf(rows.map(v=>avgOf(v.asp.map(i=>5-i))));
+ const sure=Math.round(rows.filter(v=>v.sat[1]===0).length/rows.length*100);
+ h+=`<div class="stats"><div class="stat"><b>${rows.length}</b>تقييم</div><div class="stat"><b>${overall.toFixed(1)}/5</b>متوسط التقييم</div><div class="stat"><b>${sure}%</b>راضون بالتأكيد</div></div>`;
+ h+=`<div class="card"><h2>تقييم الجوانب</h2>${ASP.map((a,i)=>{const m=avgOf(rows.map(v=>5-v.asp[i]));return `<div class="avg"><span>${a}</span><b>${m.toFixed(1)}</b><div class="bar"><i style="width:${m/5*100}%"></i></div></div>`}).join('')}</div>`;
+ h+=`<div class="card tw"><h2>الرضا والانطباع العام</h2><table><tr><th>السؤال</th>${YN.map(y=>`<th>${y}</th>`).join('')}</tr>${SAT.map((q,i)=>`<tr><td>${q}</td>${YN.map((y,j)=>`<td>${rows.filter(v=>v.sat[i]===j).length}</td>`).join('')}</tr>`).join('')}</table></div>`;
+ const hc={};rows.forEach(v=>{const k=v.how==='أخرى'?'أخرى: '+(v.how_other||''):v.how;hc[k]=(hc[k]||0)+1});
+ h+=`<div class="card"><h2>كيف عرفوا بالفاعلية</h2>${Object.entries(hc).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<div class="row"><span>${esc(k)}</span><b>${n}</b></div>`).join('')}</div>`;
+ h+=`<div class="card"><h2>تعليقات الطلاب</h2>${TXT.map((t,i)=>`<details class="cm" ${i===2?'open':''}><summary>${t} (${rows.length})</summary>${rows.map(v=>`<div>${esc(v.txt[i])} <span class="mu">— ${esc(v.name)}${svf?'':' · '+esc(v.act)}</span></div>`).join('')}</details>`).join('')}</div>`;
+ h+=`<div class="row noprint" style="justify-content:flex-start"><button onclick="printReport(false)">🖨 طباعة النتائج (فاتح)</button><button onclick="printReport(true)">🖨 طباعة (داكن)</button><button class="s" onclick="csvSv()">تحميل الردود (CSV)</button></div>`;
+ return h}
+async function csvSv(){
+ const rows=SVS.filter(v=>!svf||String(v.act_id)===svf);
+ const head=['النشاط','تاريخ الحدث','الاسم','ID','المستوى','الإيميل','كيف عرف',...ASP,...SAT,...TXT];
+ const data=rows.map(v=>[v.act,v.act_date||'',v.name,v.code,v.level,v.email,v.how==='أخرى'?'أخرى: '+(v.how_other||''):v.how,...v.asp.map(i=>SC[i]),...v.sat.map(i=>YN[i]),...v.txt]);
+ await saveFile('survey-responses.csv',csvText([head,...data]))}
+
+/* ---------- admin report ---------- */
+async function vRep(){
+ await loadActs();STU=(await rpc('admin_students',{p_code:staff}))||[];
+ for(const x of ACTS){if(x.photos>0&&!PH[x.id])PH[x.id]=(await rpc('get_photos',{p_act:x.id}))||[]}
+ const ap=ACTS.reduce((n,x)=>n+x.applicants,0),se=ACTS.reduce((n,x)=>n+x.selected,0),at=ACTS.reduce((n,x)=>n+x.attended,0);
+ const bc={};COMMS.forEach(c=>bc[c]=0);ACTS.forEach(x=>bc[x.committee]=(bc[x.committee]||0)+x.attended);
+ const top=Object.entries(bc).sort((a,b)=>b[1]-a[1])[0];
+ const hon=[...STU].sort((a,b)=>b.pts-a.pts).filter(s=>s.pts>0).slice(0,3);
+ return `<div class="pr">تقرير الأنشطة الطلابية — ${new Date().toISOString().slice(0,10)}</div>
+ <div class="stats"><div class="stat"><b>${ACTS.length}</b>نشاط</div><div class="stat"><b>${ap}</b>تقديمات</div><div class="stat"><b>${se?Math.round(at/se*100):0}%</b>نسبة الحضور (من المقبولين)</div><div class="stat"><b style="font-size:16px">${top&&top[1]>0?esc(top[0]):'—'}</b>أنشط لجنة</div></div>
+ <div class="card tw"><table><tr><th>النشاط</th><th>اللجنة</th><th>تاريخ الإعلان</th><th>تاريخ الحدث</th><th>متقدمون</th><th>مقبولون</th><th>حضور</th></tr>${ACTS.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.committee)}</td><td>${esc(dv(x.ann))}</td><td>${esc(dv(x.date))}</td><td>${x.applicants}</td><td>${x.selected}</td><td>${x.attended}</td></tr>`).join('')}</table></div>
+ <div class="card tw"><h2>حسب اللجنة</h2><table><tr><th>اللجنة</th><th>أنشطة</th><th>متقدمون</th><th>حضور</th></tr>${COMMS.map(c=>{const a=ACTS.filter(x=>x.committee===c);return `<tr><td>${c}</td><td>${a.length}</td><td>${a.reduce((n,x)=>n+x.applicants,0)}</td><td>${bc[c]}</td></tr>`}).join('')}</table></div>
+ ${ACTS.filter(x=>PH[x.id]&&PH[x.id].length).map(x=>`<div class="card"><b>صور: ${esc(x.name)}</b><div class="gal">${PH[x.id].map(p=>`<div class="ph"><img src="${esc(p.data)}" alt=""></div>`).join('')}</div></div>`).join('')}
+ <div class="card tw"><h2>الطلاب المسجلون (${STU.length})</h2><table><tr><th>الاسم</th><th>الكود</th><th>المستوى</th><th>التليفون</th><th>الإيميل</th><th>اللجان</th><th>النقط</th></tr>${STU.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.code)}</td><td>${esc(s.level)}</td><td>${esc(s.phone)}</td><td>${esc(s.email)}</td><td>${esc(memText(s))}</td><td>${s.pts}</td></tr>`).join('')}</table></div>
+ <div class="card"><h2>🎖 المكرّمون</h2>${hon.map((s,i)=>`<div>${['🥇','🥈','🥉'][i]} ${esc(s.name)} — ${s.pts} نقطة</div>`).join('')||'<div class="mu">لا توجد نقاط بعد</div>'}</div>
+ <div class="row noprint" style="justify-content:flex-start"><button onclick="printReport(false)">🖨 طباعة التقرير (فاتح)</button><button onclick="printReport(true)">🖨 طباعة التقرير (داكن)</button><button class="s" onclick="dlReport()">تنزيل التقرير (HTML)</button><button class="s" onclick="csv()">تحميل الأنشطة (CSV)</button><button class="s" onclick="csvStu()">تحميل قاعدة الطلاب (CSV)</button></div>`}
+async function csv(){await saveFile('report.csv',csvText([['النشاط','اللجنة','تاريخ الإعلان','تاريخ الحدث','متقدمون','مقبولون','حضور'],...ACTS.map(x=>[x.name,x.committee,x.ann||'',x.date||'',x.applicants,x.selected,x.attended])]))}
+async function csvStu(){await saveFile('students.csv',csvText([['الاسم','ID','المستوى','الهاتف','الإيميل','اللجان','النقط'],...STU.map(s=>[s.name,s.code,s.level,s.phone,s.email,memText(s),s.pts])]))}
+
+/* ---------- start ---------- */
+(function init(){try{const ss=JSON.parse(sessionStorage.getItem('sa_staff'));if(ss&&ss.code&&(ss.role==='org'||ss.role==='admin')){role=ss.role;staff=ss.code;tab=role==='admin'?'rep':'acts'}}catch(e){}render()})();
+
 </script>
 </body>
 </html>
