@@ -339,7 +339,7 @@ function homeHtml(first){
  <p>منصة واحدة لتسجيل أنشطة لجان الكلية، متابعة الحضور، ولوحة شرف تكرّم أنشط الطلاب في نهاية كل ترم.</p>
  <div class="hs"><div><b data-n="${ACTS.length}">${first?0:ACTS.length}</b><span>نشاط</span></div><div><b data-n="${ap}">${first?0:ap}</b><span>تقديم</span></div><div><b data-n="${at}">${first?0:at}</b><span>حضور مسجّل</span></div></div></div>`
  +PAT+
- `<div class="rl">${rl('student','🎓','أنا طالب','سجّل في الأنشطة، اجمع النقاط، وتابع ترتيبك',false)}${rl('org','📋','منظم لجنة','أنشئ الأنشطة، اختر المشاركين، سجّل الحضور',true)}${rl('admin','📊','مسؤول','اعتماد الأنشطة، التقارير، وقائمة المكرّمين',true)}</div>`
+ `<div class="rl">${rl('student','🎓','طالب','سجّل في الأنشطة، اجمع النقاط، وتابع ترتيبك',false)}${rl('org','📋','منظم لجنة','أنشئ الأنشطة، اختر المشاركين، سجّل الحضور',true)}${rl('admin','📊','مسؤول','اعتماد الأنشطة، التقارير، وقائمة المكرّمين',true)}</div>`
  +(up.length?`<div class="sec hm">أنشطة قادمة</div><div class="hz">${up.map(miniCard).join('')}</div>`:'')
  +`<div class="sec hm">لجان الأنشطة</div><div class="ch">${COMMS.map((c,i)=>`<span class="chip" style="--cc:${CCOL[i]}">${ICONS[i]} ${c.replace('لجنة ','')}</span>`).join('')}</div>`}
 async function showHome(my){const a=$('#app');a.innerHTML=homeHtml(true);countUp();
