@@ -300,7 +300,7 @@ async function checkNotifs(){
   if(role==='student'){const t=st[x.id];
    if(!x.final&&!t)ev.push(['new:'+x.id,'نشاط جديد: '+x.name,x.committee+' — قدّم الآن']);
    if(t&&x.final&&t.selected)ev.push(['sel:'+x.id,'تم قبولك في '+x.name,'مبروك! تابع موعد الفعالية']);
-   if(t&&t.attended&&x.ended&&!t.surveyed)ev.push(['svy:'+x.id,'قيّم نشاط '+x.name,'الاستبيان مفتوح دلوقتي']);
+   if(t&&t.attended&&x.ended&&!t.surveyed)ev.push(['svy:'+x.id+':'+Math.floor(Date.now()/10800000),'تذكير: استبيان '+x.name,'أكمل الاستبيان لتُحتسب لك نقطة المشاركة']);
   }else if(role==='org'){
    if(x.status==='approved')ev.push(['appr:'+x.id,'تم اعتماد '+x.name,'ظهر للطلبة وتقدر تستقبل المتقدمين']);
    if(x.status==='changes')ev.push(['chg:'+x.id+':'+x.note,'مطلوب تعديل: '+x.name,x.note]);
@@ -320,7 +320,7 @@ function toolsHtml(){
  return `<div class="tools noprint"><span class="role">${who}</span><div class="l">${canNotif()&&Notification.permission==='default'?`<button class="g ib" onclick="enableNotifs()">🔔 فعّل الإشعارات</button>`:''}<button class="s ib" onclick="render()" aria-label="تحديث">${ic('reload')}</button>${th}<button class="s ib" onclick="home()">${ic('out')} خروج</button></div></div>`}
 function navItems(){
  if(role==='student')return [['acts','الأنشطة','list'],['mine','نقطي','star']];
- if(role==='org')return [['acts','أنشطتي','list'],['new',editId?'تعديل':'نشاط جديد','plus'],['sv','التقييمات','chart']];
+ if(role==='org')return [['acts','أنشطتي','list'],['new',editId?'تعديل':'نشاط جديد','plus'],['rep','التقارير','chart'],['sv','التقييمات','form']];
  if(role==='admin')return [['acts','الأنشطة','list'],['new','نشاط جديد','plus'],['rep','التقارير','chart'],['sv','التقييمات','form'],['board','الشرف','trophy'],['codes','الأكواد','key']];
  return []}
 function paintNav(){const n=$('#nav');if(!role||!me&&role==='student'){n.innerHTML='';return}
@@ -382,7 +382,7 @@ function stBtns(x){const st=ST[x.id];let h='';
  if(st&&st.attended)h+=st.surveyed?' <span class="tag ok">✔ تم تقييم النشاط</span>':x.ended?` <button class="g" onclick="openSurvey(${x.id})">قيّم النشاط</button>`:' <span class="tag wt">التقييم يفتح بعد انتهاء الفعالية</span>';
  return h}
 function card(x){
- const gal=phOpen[x.id]&&PH[x.id]?`<div class="gal">${PH[x.id].map(p=>`<div class="ph"><img src="${esc(p.data)}" alt="صورة النشاط">${isStaff()?`<button class="s noprint" onclick="delPhoto(${p.id},${x.id})">حذف</button>`:''}</div>`).join('')}</div>`:'';
+ const gal=phOpen[x.id]&&PH[x.id]?`<div class="gal">${PH[x.id].map(p=>`<div class="ph"><img src="${esc(p.data)}" alt="صورة النشاط">${role==='org'?`<button class="s noprint" onclick="delPhoto(${p.id},${x.id})">حذف</button>`:''}</div>`).join('')}</div>`:'';
  const stt=isStaff()&&STL[x.status]?`<span class="tag ${STL[x.status][1]}">${STL[x.status][0]}</span> ${x.ended?'<span class="tag ok">🏁 انتهت الفعالية</span> ':''}`:'';
  const body=x.ad_desc||x.desc;
  return `<article class="ac" style="--cc:${cCol(x.committee)}">${posterHtml(x)}<div class="ab">
@@ -392,11 +392,12 @@ function card(x){
  <div class="seat"><i style="width:${Math.min(100,pctOf(x.applicants,x.cap))}%"></i></div><div class="mu">المتقدمون ${x.applicants} من ${x.cap} مقعد · المقبولون ${x.selected} · الحضور ${x.attended}</div>
  ${x.status==='changes'&&x.note&&isStaff()?`<div class="note"><b>📝 ملاحظات المسؤول:</b> ${esc(x.note)}</div>`:''}
  <div class="act">${stt}${role==='student'?stBtns(x):''}${x.photos>0?`<button class="s" onclick="togglePh(${x.id})">📷 الصور (${x.photos})</button>`:''}${isStaff()?staffBtns(x):''}</div>
- ${role==='admin'&&(x.status!=='approved'||RV[x.id])?reviewBox(x):''}${isStaff()&&openAct===x.id?orgPanel(x):''}${gal}</div></article>`}
+ ${role==='admin'&&(x.status!=='approved'||RV[x.id])?reviewBox(x):''}${role==='org'&&openAct===x.id?orgPanel(x):''}${gal}</div></article>`}
 function staffBtns(x){let h='';
- if(x.status==='approved')h+=`<button class="${openAct===x.id?'':'g'}" onclick="toggleAct(${x.id})">${openAct===x.id?'إغلاق الإدارة':'إدارة المتقدمين والحضور'}</button>`;
+ if(role==='org'&&x.status==='approved')h+=`<button class="${openAct===x.id?'':'g'}" onclick="toggleAct(${x.id})">${openAct===x.id?'إغلاق الإدارة':'إدارة المتقدمين والحضور'}</button>`;
  if(role==='admin'||x.status!=='approved')h+=`<button class="s" onclick="editAct(${x.id})">تعديل</button>`;
  if(role==='admin'&&x.status==='approved')h+=`<button class="s" onclick="toggleRv(${x.id})">${RV[x.id]?'إغلاق الملاحظات':'📝 طلب تعديل'}</button>`;
+ if(role==='admin')h+=`<button class="dg" onclick="delAct(${x.id})">${delArm===x.id?'⚠ اضغط تاني للتأكيد':'🗑 حذف'}</button>`;
  return h}
 const QN=['عدّلوا وصف الإعلان','غيّروا صورة الإعلان','حدّدوا المكان والميعاد','عدّلوا عدد المقاعد'];
 function addNote(id,t){const el=document.getElementById('rn'+id);if(!el)return;el.value=(el.value?el.value.trim()+'\n':'')+t;el.focus()}
@@ -418,7 +419,7 @@ function actsHtml(){
 async function vActs(){
  await loadActs();
  if(role==='student')await loadStatus();
- if(isStaff()&&openAct)APP[openAct]=(await rpc('org_applicants',{p_code:staff,p_act:openAct}))||[];
+ if(role==='org'&&openAct)APP[openAct]=(await rpc('org_applicants',{p_code:staff,p_act:openAct}))||[];
  for(const id of Object.keys(phOpen)){if(phOpen[id]&&!PH[id])PH[id]=(await rpc('get_photos',{p_act:+id}))||[]}
  return actsHtml()}
 
@@ -444,9 +445,10 @@ async function submitApply(){
 /* ---------- student: my page / board ---------- */
 async function vMine(){
  await loadActs();await loadStatus();
- const mine=ACTS.filter(a=>ST[a.id]);const at=Object.values(ST).filter(s=>s.attended).length;
+ const mine=ACTS.filter(a=>ST[a.id]);const pendS=mine.filter(a=>ST[a.id].attended&&a.ended&&!ST[a.id].surveyed).length;const at=Object.values(ST).filter(s=>s.attended).length;
  return `<div class="stats"><div class="stat"><b>${me.pts}</b>نقطة</div><div class="stat"><b>${me.rank}</b>ترتيبك</div><div class="stat"><b>${at}</b>أنشطة حضرتها</div></div>
- <h2>أنشطتي</h2>${mine.map(a=>{const s=ST[a.id];return `<div class="card row"><span><b>${esc(a.name)}</b> <span class="mu">${esc(dv(a.date))}</span></span><span class="act"><span class="tag ${s.attended||s.selected?'ok':'wt'}">${s.attended?'حضرت ✔':s.selected?'مقبول ✔':a.final?'لم يتم الاختيار':'قيد المراجعة'}</span>${s.attended?(s.surveyed?'<span class="tag ok">✔ تم التقييم</span>':a.ended?`<button class="g" onclick="openSurvey(${a.id})">قيّم النشاط</button>`:'<span class="tag wt">التقييم بعد انتهاء الفعالية</span>'):''}</span></div>`}).join('')||'<div class="empty"><span class="e">🌱</span>لسه مقدمتش على نشاط. ابدأ من صفحة الأنشطة.</div>'}`}
+ <p class="mu" style="margin:0 0 8px">تُحتسب نقطة النشاط بعد حضورك وتعبئة استبيان التقييم.</p>${pendS?`<div class="note">⏳ لديك ${pendS} ${pendS===1?'استبيان بانتظار التعبئة':'استبيانات بانتظار التعبئة'}؛ أكملها لتُضاف نقطتك.</div>`:''}
+ <h2>أنشطتي</h2>${mine.map(a=>{const s=ST[a.id];return `<div class="card row"><span><b>${esc(a.name)}</b> <span class="mu">${esc(dv(a.date))}</span></span><span class="act"><span class="tag ${s.attended||s.selected?'ok':'wt'}">${s.attended?'حضرت ✔':s.selected?'مقبول ✔':a.final?'لم يتم الاختيار':'قيد المراجعة'}</span>${s.attended?(s.surveyed?'<span class="tag ok">✔ تم التقييم</span>':a.ended?`<button class="g" onclick="openSurvey(${a.id})">قيّم النشاط لتحصل على نقطتك</button>`:'<span class="tag wt">التقييم بعد انتهاء الفعالية</span>'):''}</span></div>`}).join('')||'<div class="empty"><span class="e">🌱</span>لم تتقدّم إلى أي نشاط بعد. ابدأ من صفحة الأنشطة.</div>'}`}
 async function vBoard(){
  const b=(await rpc('leaderboard'))||[];const M=['🥇','🥈','🥉'];
  const pod=b.length>=3?`<div class="pod">${[1,0,2].map(i=>`<div class="p${i+1}"><span class="m">${M[i]}</span>${esc(b[i].name)}<b>${b[i].pts}</b></div>`).join('')}</div>`:'';
@@ -582,7 +584,7 @@ async function vSv(){
  h+=`<div class="pr">نتائج استبيانات تقييم الأنشطة${svf?' — '+an(+svf):''} — ${new Date().toISOString().slice(0,10)}</div>`;
  if(!rows.length)return h+'<div class="empty"><span class="e">📝</span>لا توجد تقييمات بعد. الطالب بيظهر له زرار «قيّم النشاط» بعد تسجيل حضوره.</div>';
  const overall=avgOf(rows.map(v=>avgOf(v.asp.map(i=>5-i))));
- const sure=Math.round(rows.filter(v=>v.sat[1]===0).length/rows.length*100);
+ const sure=Math.round(rows.filter(v=>v.sat[2]===0).length/rows.length*100);
  h+=`<div class="stats"><div class="stat"><b>${rows.length}</b>تقييم</div><div class="stat"><b>${overall.toFixed(1)}/5</b>متوسط التقييم</div><div class="stat"><b>${sure}%</b>راضون بالتأكيد</div></div>`;
  h+=`<div class="card"><h2 style="margin-top:4px">تقييم الجوانب</h2>${ASP.map((a,i)=>{const m=avgOf(rows.map(v=>5-v.asp[i]));return `<div class="avg"><span>${a}</span><b>${m.toFixed(1)}</b><div class="bar"><i style="width:${m/5*100}%"></i></div></div>`}).join('')}</div>`;
  h+=`<div class="card tw"><h2 style="margin-top:4px">الرضا والانطباع العام</h2><table><tr><th>السؤال</th>${YN.map(y=>`<th>${y}</th>`).join('')}</tr>${SAT.map((q,i)=>`<tr><td>${q}</td>${YN.map((y,j)=>`<td>${rows.filter(v=>v.sat[i]===j).length}</td>`).join('')}</tr>`).join('')}</table></div>`;
@@ -600,23 +602,129 @@ async function csvSv(){
 /* ---------- admin report ---------- */
 const ratioTxt=x=>x.selected?`${x.sel_mem} : ${x.selected-x.sel_mem} (${pctOf(x.sel_mem,x.selected)}% : ${100-pctOf(x.sel_mem,x.selected)}%)`:'—';
 async function vRep(){
- await loadActs();STU=(await rpc('admin_students',{p_code:staff}))||[];
+ await loadActs();const OR=role==='org';STU=OR?[]:((await rpc('admin_students',{p_code:staff}))||[]);SVS=(await rpc('staff_surveys',{p_code:staff}))||[];
  const AA=ACTS.filter(x=>x.status==='approved');
  for(const x of AA){if(x.photos>0&&!PH[x.id])PH[x.id]=(await rpc('get_photos',{p_act:x.id}))||[]}
  const ap=AA.reduce((n,x)=>n+x.applicants,0),se=AA.reduce((n,x)=>n+x.selected,0),at=AA.reduce((n,x)=>n+x.attended,0),sm=AA.reduce((n,x)=>n+x.sel_mem,0);
  const bc={};COMMS.forEach(c=>bc[c]=0);AA.forEach(x=>bc[x.committee]=(bc[x.committee]||0)+x.attended);
  const top=Object.entries(bc).sort((a,b)=>b[1]-a[1])[0];
- const hon=[...STU].sort((a,b)=>b.pts-a.pts).filter(s=>s.pts>0).slice(0,3);
- return `<div class="pr">تقرير الأنشطة الطلابية — ${new Date().toISOString().slice(0,10)}</div><div class="po">${PAT}</div>
+ const hon=OR?[]:[...STU].sort((a,b)=>b.pts-a.pts).filter(s=>s.pts>0).slice(0,3);
+ const cm=new Date().toISOString().slice(0,7);
+ return `<div class="card noprint"><h2 style="margin-top:4px">📄 تقرير Word على قالب الكلية</h2><p class="mu" style="margin:2px 0 6px">${OR?'يُصدَر التقرير للجنتك ':'حدّد اللجنة، '}والفترة المطلوبة، ويُكتب بأسلوب تقارير الكلية متضمنًا صور الأنشطة ونسبة 50:50.</p>
+ ${OR?'':`<select id="rc"><option value="">كل اللجان</option>${COMMS.map(c=>`<option>${c}</option>`).join('')}</select>`}
+ <input id="rm" type="month" value="${cm}"><label class="opts" style="display:flex;margin:4px 0"><span style="display:inline-flex;gap:6px;align-items:center"><input id="ra" type="checkbox" style="width:auto;margin:0"> كل الفترة (دون تحديد شهر)</span></label>
+ <div class="act"><button id="wbtn" class="g" onclick="wordReport()">📄 تحميل التقرير (Word)</button></div></div>
+ <div class="pr">تقرير الأنشطة الطلابية${OR?' — '+esc(SR.committee):''} — ${new Date().toISOString().slice(0,10)}</div><div class="po">${PAT}</div>
  <div class="stats"><div class="stat"><b>${AA.length}</b>نشاط معتمد</div><div class="stat"><b>${ap}</b>تقديمات</div><div class="stat"><b>${pctOf(at,se)}%</b>نسبة الحضور (من المقبولين)</div><div class="stat"><b>${se?pctOf(sm,se)+'% : '+(100-pctOf(sm,se))+'%':'—'}</b>أعضاء : غير أعضاء</div><div class="stat"><b style="font-size:16px">${top&&top[1]>0?esc(top[0]):'—'}</b>أنشط لجنة</div></div>
  <div class="card tw"><table><tr><th>النشاط</th><th>اللجنة</th><th>تاريخ الإعلان</th><th>تاريخ الحدث</th><th>متقدمون</th><th>مقبولون</th><th>أعضاء : غير أعضاء</th><th>حضور</th></tr>${AA.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.committee)}</td><td>${esc(dv(x.ann))}</td><td>${esc(dv(x.date))}</td><td>${x.applicants}</td><td>${x.selected}</td><td>${ratioTxt(x)}</td><td>${x.attended}</td></tr>`).join('')}</table></div>
  <div class="card tw"><h2 style="margin-top:4px">حسب اللجنة</h2><table><tr><th>اللجنة</th><th>أنشطة</th><th>متقدمون</th><th>حضور</th></tr>${COMMS.map(c=>{const a=AA.filter(x=>x.committee===c);return `<tr><td>${c}</td><td>${a.length}</td><td>${a.reduce((n,x)=>n+x.applicants,0)}</td><td>${bc[c]}</td></tr>`}).join('')}</table></div>
  ${AA.filter(x=>PH[x.id]&&PH[x.id].length).map(x=>`<div class="card"><b>صور: ${esc(x.name)}</b><div class="gal">${PH[x.id].map(p=>`<div class="ph"><img src="${esc(p.data)}" alt=""></div>`).join('')}</div></div>`).join('')}
- <div class="card tw"><h2 style="margin-top:4px">الطلاب المسجلون (${STU.length})</h2><table><tr><th>الاسم</th><th>الكود</th><th>المستوى</th><th>التليفون</th><th>الإيميل</th><th>اللجان</th><th>النقط</th></tr>${STU.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.code)}</td><td>${esc(s.level)}</td><td>${esc(s.phone)}</td><td>${esc(s.email)}</td><td>${esc(memText(s))}</td><td>${s.pts}</td></tr>`).join('')}</table></div>
- <div class="card"><h2 style="margin-top:4px">🎖 المكرّمون</h2>${hon.map((s,i)=>`<div>${['🥇','🥈','🥉'][i]} ${esc(s.name)} — ${s.pts} نقطة</div>`).join('')||'<div class="mu">لا توجد نقاط بعد</div>'}</div>
- <div class="act noprint"><button class="g" onclick="printReport(false)">🖨 طباعة التقرير (فاتح)</button><button onclick="printReport(true)">🖨 طباعة التقرير (داكن)</button><button class="s" onclick="dlReport()">تنزيل التقرير (HTML)</button><button class="s" onclick="csv()">تحميل الأنشطة (CSV)</button><button class="s" onclick="csvStu()">تحميل قاعدة الطلاب (CSV)</button></div>`}
+ ${OR?'':`<div class="card tw"><h2 style="margin-top:4px">الطلاب المسجلون (${STU.length})</h2><table><tr><th>الاسم</th><th>الكود</th><th>المستوى</th><th>التليفون</th><th>الإيميل</th><th>اللجان</th><th>النقط</th></tr>${STU.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.code)}</td><td>${esc(s.level)}</td><td>${esc(s.phone)}</td><td>${esc(s.email)}</td><td>${esc(memText(s))}</td><td>${s.pts}</td></tr>`).join('')}</table></div>
+ <div class="card"><h2 style="margin-top:4px">🎖 المكرّمون</h2>${hon.map((s,i)=>`<div>${['🥇','🥈','🥉'][i]} ${esc(s.name)} — ${s.pts} نقطة</div>`).join('')||'<div class="mu">لا توجد نقاط بعد</div>'}</div>`}
+ <div class="act noprint"><button class="s" onclick="csv()">تحميل الأنشطة (CSV)</button>${OR?'':'<button class="s" onclick="csvStu()">تحميل قاعدة الطلاب (CSV)</button>'}</div>`}
 async function csv(){await saveFile('report.csv',csvText([['النشاط','اللجنة','تاريخ الإعلان','تاريخ الحدث','متقدمون','مقبولون','أعضاء لجان','غير أعضاء','حضور'],...ACTS.filter(x=>x.status==='approved').map(x=>[x.name,x.committee,x.ann||'',x.date||'',x.applicants,x.selected,x.sel_mem,x.selected-x.sel_mem,x.attended])]))}
 async function csvStu(){await saveFile('students.csv',csvText([['الاسم','ID','المستوى','الهاتف','الإيميل','اللجان','النقط'],...STU.map(s=>[s.name,s.code,s.level,s.phone,s.email,memText(s),s.pts])]))}
+
+
+/* ---------- Word report (على قالب الكلية) ---------- */
+const ORG={'لجنة أسر طلابية':'لجنة الأسر الطلابية بكلية الصيدلة','لجنة علمية':'اللجنة العلمية بكلية الصيدلة','لجنة ثقافية':'اللجنة الثقافية بكلية الصيدلة','لجنة فنية':'اللجنة الفنية بكلية الصيدلة','لجنة جوالة':'لجنة الجوالة بكلية الصيدلة','لجنة اجتماعية ورحلات':'اللجنة الاجتماعية والرحلات بكلية الصيدلة','لجنة رياضية':'اللجنة الرياضية بكلية الصيدلة','لجنة PSA':'الجمعية العلمية الطلابية بكلية الصيدلة (PSA)','لجنة MPP':'فريق Mansoura Pharmacy Pioneers (MPP) بكلية الصيدلة'};
+const GOAL={'لجنة أسر طلابية':'تعزيز روح الانتماء والعمل الجماعي وتنمية مهارات التواصل بين الطلاب','لجنة علمية':'تنمية المهارات العلمية والبحثية لدى الطلاب وربط الدراسة الأكاديمية بالتطبيق العملي','لجنة ثقافية':'تعزيز الوعي الثقافي والوطني وتنمية الفكر والمعرفة لدى الطلاب','لجنة فنية':'اكتشاف المواهب الفنية والإبداعية لدى الطلاب ودعم تنميتها','لجنة جوالة':'تنمية روح التطوع والقيادة وتحمل المسؤولية والاعتماد على النفس','لجنة اجتماعية ورحلات':'تنمية الروابط الاجتماعية وتعزيز التواصل بين الطلاب وإثراء خبراتهم','لجنة رياضية':'دعم الأنشطة الرياضية والذهنية ونشر روح المنافسة الإيجابية والروح الرياضية','لجنة PSA':'تعزيز الدور العلمي والتوعوي للجمعية ونشر الثقافة الصحية بين الطلاب والمجتمع','لجنة MPP':'تعزيز روح الانتماء والعمل الجماعي وتنمية مهارات التواصل والقيادة لدى أعضاء الفريق'};
+const CLOSE=['دعم الأنشطة الطلابية وتنوع مجالات المشاركة','توفير بيئة جامعية محفزة على الإبداع والمبادرة','إتاحة الفرص أمام الطلاب لتنمية قدراتهم ومهاراتهم'];
+const PATR='تحت رعاية الأستاذ الدكتور محمد عبد العظيم، رئيس الجامعة، والأستاذة الدكتورة منال عيد، عميد كلية الصيدلة';
+const dLong=d=>{if(!d)return '';const p=String(d).split('-');return `${+p[2]} ${MON[+p[1]-1]} ${p[0]}`};
+const xe=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const WF='<w:rFonts w:asciiTheme="majorBidi" w:hAnsiTheme="majorBidi" w:cstheme="majorBidi"/>';
+const wr=(t,o={})=>`<w:r><w:rPr>${WF}${o.b?'<w:b/><w:bCs/>':''}${o.color?`<w:color w:val="${o.color}"/>`:''}<w:sz w:val="${o.sz||28}"/><w:szCs w:val="${o.sz||28}"/><w:rtl/></w:rPr><w:t xml:space="preserve">${xe(t)}</w:t></w:r>`;
+const wp=(runs,o={})=>`<w:p><w:pPr>${o.list?`<w:pStyle w:val="ListParagraph"/>`:''}${o.keep?'<w:keepNext/>':''}${o.list?`<w:numPr><w:ilvl w:val="0"/><w:numId w:val="55"/></w:numPr>`:''}${o.nobidi?'':'<w:bidi/>'}${o.sp?`<w:spacing w:before="${o.sp[0]}" w:after="${o.sp[1]}"/>`:''}${o.jc?`<w:jc w:val="${o.jc}"/>`:''}</w:pPr>${runs}</w:p>`;
+const nS=n=>n===1?'طالب واحد':n===2?'طالبان':n<=10?`${n} طلاب`:`${n} طالبًا`;
+const sentence=t=>{t=String(t||'').replace(/\s+/g,' ').trim();return /[.!؟?]$/.test(t)?t:t+'.'};
+function wdrawing(rid,id,cx,cy){return `<w:r><w:rPr><w:noProof/></w:rPr><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${id}" name="Picture ${id}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${id}" name="img${id}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`}
+function wtable(rows,widths,o={}){const tot=widths.reduce((a,b)=>a+b,0);
+ return `<w:tbl><w:tblPr>${o.plain?'':'<w:tblStyle w:val="TableGrid"/>'}<w:tblW w:w="${tot}" w:type="dxa"/><w:bidiVisual/><w:tblLayout w:type="fixed"/>${o.plain?'<w:tblBorders><w:top w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:left w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:bottom w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:right w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:insideH w:val="none" w:sz="0" w:space="0" w:color="auto"/><w:insideV w:val="none" w:sz="0" w:space="0" w:color="auto"/></w:tblBorders>':''}<w:tblLook w:val="04A0"/></w:tblPr><w:tblGrid>${widths.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${rows.join('')}</w:tbl>`}
+const wtr=(cells,widths,o={})=>`<w:tr><w:trPr><w:cantSplit/>${o.head?'<w:tblHeader/>':''}</w:trPr>${cells.map((c,i)=>`<w:tc><w:tcPr><w:tcW w:w="${widths[i]}" w:type="dxa"/>${o.head?'<w:shd w:val="clear" w:color="auto" w:fill="D9E2F3"/>':''}<w:vAlign w:val="center"/></w:tcPr>${c}</w:tc>`).join('')}</w:tr>`;
+const cellP=(t,o={})=>wp(wr(t,{sz:o.sz||22,b:o.b}),{jc:'center',sp:[40,40]});
+function imgInfo(url){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=url})}
+async function toJpeg(url){const m=/^data:image\/(jpeg|png);base64,/.exec(url);let im=await imgInfo(url);
+ let bytes;if(m){const b=atob(url.slice(m[0].length));bytes=new Uint8Array(b.length);for(let i=0;i<b.length;i++)bytes[i]=b.charCodeAt(i);return {bytes,ext:m[1]==='png'?'png':'jpeg',w:im.naturalWidth,h:im.naturalHeight}}
+ const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);
+ const d=c.toDataURL('image/jpeg',.88),b=atob(d.split(',')[1]);bytes=new Uint8Array(b.length);for(let i=0;i<b.length;i++)bytes[i]=b.charCodeAt(i);return {bytes,ext:'jpeg',w:c.width,h:c.height}}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('تعذّر تحميل مكتبة Word، تأكد من الاتصال بالإنترنت'));document.head.appendChild(s)})}
+function saveBlob(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function surveyStat(id){const r=SVS.filter(v=>v.act_id===id);if(!r.length)return null;
+ const avg=avgOf(r.map(v=>avgOf(v.asp.map(i=>5-i))));return {n:r.length,avg,sure:Math.round(r.filter(v=>v.sat[2]===0).length/r.length*100)}}
+function actParas(x,i,today){
+ const org=ORG[x.committee]||x.committee,past=x.ended||(x.date&&x.date<today),sn=x.selected-x.sel_mem,pm=pctOf(x.sel_mem,x.selected);
+ let h='';
+ h+=wp(wr(x.name+' – '+(ORG[x.committee]||x.committee).replace(' بكلية الصيدلة',''),{b:1,color:'0070C0'}),{list:1,keep:1,sp:[240,80]});
+ h+=wp(wr(`${past?'نظمت':'تنظم'} ${org} – جامعة المنصورة الأهلية${x.date?`، ${past?'بتاريخ':'بتاريخ'} ${dLong(x.date)}`:''}، فعالية «${x.name}»${x.place&&x.place!=='—'?`، وذلك في ${x.place}`:''}، ${PATR}.`),{jc:'both',keep:1});
+ const txt=x.ad_desc||x.desc;
+ if(txt)h+=wp(wr(`${past?'وتضمنت':'وتتضمن'} الفعالية: ${sentence(txt)}`),{jc:'both'});
+ if(x.applicants>0){
+  let t=`وشهد التقديم على الفعالية إقبالًا من الطلاب، حيث تقدم ${nS(x.applicants)}`;
+  if(x.selected)t+=`، وتم قبول ${x.selected} منهم (${x.sel_mem} من أعضاء اللجان الطلابية و${sn} من غير الأعضاء، بنسبة ${pm}% : ${100-pm}%)`;
+  if(past&&x.attended)t+=`، وسُجل حضور ${nS(x.attended)}`;
+  h+=wp(wr(t+'.'),{jc:'both'})}
+ const sv=surveyStat(x.id);
+ if(sv)h+=wp(wr(`وأظهر استبيان تقييم الفعالية، الذي شارك فيه ${sv.n} من الحاضرين، رضا ملحوظًا عن التنظيم والمحتوى بمتوسط تقييم ${sv.avg.toFixed(1)} من 5، وأبدى ${sv.sure}% منهم رغبتهم بالتأكيد في حضور فعاليات أخرى.`),{jc:'both'});
+ h+=wp(wr(`وتأتي هذه الفعالية في إطار جهود ${org} الهادفة إلى ${GOAL[x.committee]||'دعم الأنشطة الطلابية'}، بما يعكس حرص الكلية على ${CLOSE[x.id%3]}.`),{jc:'both'});
+ return h}
+async function wordReport(){
+ const com=role==='org'?SR.committee:$('#rc').value,mon=$('#ra').checked?'':$('#rm').value;const today=new Date().toISOString().slice(0,10);
+ let list=ACTS.filter(x=>x.status==='approved'&&(!com||x.committee===com)&&(!mon||(x.date&&x.date.slice(0,7)===mon))).sort((a,b)=>(a.date||'9')<(b.date||'9')?-1:1);
+ if(!list.length)return toast('لا توجد أنشطة معتمدة ضمن الاختيار',1);
+ const btn=$('#wbtn');btn.disabled=true;btn.textContent='جارٍ تجهيز التقرير…';
+ try{
+  await ensureZipLib();
+  let tr;try{tr=await fetch('report-template.docx');if(!tr.ok)throw 0}catch(e){throw new Error('ملف القالب report-template.docx غير موجود على الموقع، يلزم رفعه على GitHub')}
+  const zip=await JSZip.loadAsync(await tr.arrayBuffer());
+  let rels=await zip.file('word/_rels/document.xml.rels').async('string');let relAdd='',nimg=0,did=5000;
+  let body='';
+  const org=com?(ORG[com]||com):'لجان الأنشطة الطلابية';
+  const period=mon?`شهر ${MON[+mon.slice(5)-1]} لسنة ${mon.slice(0,4)}`:`حتى تاريخ ${dLong(today)}`;
+  body+=wp(wr(`تقرير ما تم إنجازه في ${com?org.replace(' بكلية الصيدلة',''):org} (${period})`,{b:1,color:'C00000',sz:36}),{nobidi:1,jc:'center',sp:[0,120]});
+  body+=wp(wr('كلية الصيدلة – جامعة المنصورة الأهلية',{b:1,color:'2F5496',sz:32}),{nobidi:1,jc:'center',sp:[0,160]});
+  body+=wp(wr('في إطار حرص كلية الصيدلة – جامعة المنصورة الأهلية على دعم الأنشطة الطلابية وتعزيز دورها باعتبارها ركيزة أساسية من ركائز العملية التعليمية والتربوية، وأحد المحاور المهمة في بناء شخصية الطالب الجامعي المتكاملة، تولي الكلية اهتمامًا كبيرًا بتشجيع طلابها على المشاركة الفعالة في مختلف الأنشطة والفعاليات التي تسهم في تنمية قدراتهم، وصقل مهاراتهم، واكتشاف مواهبهم، وتعزيز روح الإبداع والمبادرة والعمل الجماعي لديهم.'),{jc:'both'});
+  body+=wp(wr(com?`وتسعى ${org} إلى ${GOAL[com]||'دعم الأنشطة الطلابية'}، من خلال تنظيم فعاليات متنوعة تتيح للطلاب فرص المشاركة وفقًا لميولهم واهتماماتهم وقدراتهم.`:'وتنوعت المشاركات خلال هذه الفترة لتشمل أنشطة اللجان الطلابية المختلفة، من علمية وثقافية وفنية ورياضية واجتماعية وجوالة وأسر طلابية، فضلًا عن أنشطة الجمعية العلمية الطلابية (PSA) وفريق Mansoura Pharmacy Pioneers (MPP)، بما يحقق التنوع والتكامل بين مجالات الأنشطة ويتيح للطلاب فرصًا متعددة للمشاركة.'),{jc:'both'});
+  body+=wp(wr(`وفي هذا السياق، يأتي هذا التقرير لرصد وتوثيق أبرز ما تم تنفيذه من أنشطة وفعاليات ${com?'لـ'+org:''} خلال الفترة التي يغطيها التقرير، وإبراز الجهود المبذولة في دعم الأنشطة الطلابية وتوسيع مجالات المشاركة، بما يعكس حرص كلية الصيدلة على توفير بيئة جامعية متكاملة ومحفزة على التميز والإبداع.`),{jc:'both'});
+  body+=wp(wr('أولا: حصاد الأنشطة الطلابية',{b:1,color:'0070C0'}),{keep:1,sp:[240,80]});
+  for(let i=0;i<list.length;i++){
+   const x=list[i];body+=actParas(x,i,today);
+   let ph=PH[x.id];if(!ph&&x.photos>0){ph=PH[x.id]=(await rpc('get_photos',{p_act:x.id}))||[]}
+   ph=(ph||[]).slice(0,6);
+   if(ph.length){const cells=[];
+    for(const p of ph){let im;try{im=await toJpeg(p.data)}catch(e){continue}
+     nimg++;const name=`rpt${nimg}.${im.ext}`,rid='rIdRpt'+nimg;zip.file('word/media/'+name,im.bytes);
+     relAdd+=`<Relationship Id="${rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${name}"/>`;
+     const k=Math.min(3100000/im.w,2500000/im.h),cx=Math.round(im.w*k),cy=Math.round(im.h*k);
+     cells.push(wp(wdrawing(rid,did++,cx,cy),{jc:'center',sp:[60,60]}))}
+    const rows=[],W=[5315,5315];
+    for(let k=0;k<cells.length;k+=2)rows.push(wtr([cells[k],cells[k+1]||wp('',{})],W));
+    if(rows.length)body+=wtable(rows,W,{plain:1})+wp('',{})}
+  }
+  /* statistics */
+  const T=list.reduce((o,x)=>({a:o.a+x.applicants,s:o.s+x.selected,m:o.m+x.sel_mem,t:o.t+x.attended}),{a:0,s:0,m:0,t:0});
+  body+=wp(wr('ثانيا: الحصيلة الإحصائية للأنشطة',{b:1,color:'0070C0'}),{keep:1,sp:[320,80]});
+  const tp=T.s?pctOf(T.m,T.s):0;
+  body+=wp(wr(`بلغ عدد الأنشطة المنفذة ${list.length} نشاطًا، تقدم للمشاركة فيها ${nS(T.a)}، وتم قبول ${T.s} منهم${T.s?`، منهم ${T.m} من أعضاء اللجان الطلابية (${tp}%) و${T.s-T.m} من غير الأعضاء (${100-tp}%) مقابل النسبة المستهدفة 50% : 50%`:''}، وبلغ إجمالي الحضور المسجل ${nS(T.t)}.`),{jc:'both'});
+  const W1=[500,2900,1500,1300,1000,1000,1431,1000],hd=['م','النشاط','اللجنة','تاريخ الحدث','المتقدمون','المقبولون','أعضاء : غير أعضاء','الحضور'];
+  const r1=[wtr(hd.map(t=>cellP(t,{b:1})),W1,{head:1}),...list.map((x,i)=>wtr([String(i+1),x.name,x.committee.replace('لجنة ',''),dLong(x.date)||'—',String(x.applicants),String(x.selected),x.selected?`${x.sel_mem} : ${x.selected-x.sel_mem}`:'—',String(x.attended)].map(t=>cellP(t)),W1))];
+  body+=wtable(r1,W1)+wp('',{});
+  if(!com){
+   const W2=[3100,1500,1500,1500,1500,1531],h2=['اللجنة','الأنشطة','المتقدمون','المقبولون','أعضاء : غير أعضاء','الحضور'];
+   const rows=COMMS.map(c=>{const a=list.filter(x=>x.committee===c);if(!a.length)return null;const s=a.reduce((n,x)=>n+x.selected,0),m=a.reduce((n,x)=>n+x.sel_mem,0);
+    return wtr([c,a.length,a.reduce((n,x)=>n+x.applicants,0),s,s?`${m} : ${s-m}`:'—',a.reduce((n,x)=>n+x.attended,0)].map(t=>cellP(String(t))),W2)}).filter(Boolean);
+   body+=wtable([wtr(h2.map(t=>cellP(t,{b:1})),W2,{head:1}),...rows],W2)+wp('',{})}
+  body+=wp(wr('وتسعى الكلية خلال الفترة المقبلة إلى تعزيز مشاركة الطلاب في مختلف الأنشطة، وإتاحة المزيد من الفرص لتنمية مواهبهم وقدراتهم، من خلال التوسع في تنظيم المبادرات والمسابقات والفعاليات المتنوعة على مختلف المستويات.',{b:1,color:'C45911'}),{jc:'both',sp:[200,200]});
+  body+=wp(wr('أ.م.د/ أحمد السعيد البرماوي',{b:1,color:'C00000',sz:32})+'<w:r><w:rPr><w:sz w:val="32"/></w:rPr><w:br/></w:r>'+wr('منسق الأنشطة الطلابية – كلية الصيدلة',{b:1,color:'C00000',sz:32}),{jc:'right',keep:1});
+  body+=wp(wr('إعداد: م.م فاطمة السعيد الناغي',{b:1,color:'2F5496',sz:24}),{jc:'right'});
+  let doc=await zip.file('word/document.xml').async('string');
+  zip.file('word/document.xml',doc.replace('@@BODY@@',()=>body));
+  zip.file('word/_rels/document.xml.rels',rels.replace('</Relationships>',relAdd+'</Relationships>'));
+  const blob=await zip.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',compression:'DEFLATE'});
+  saveBlob(`تقرير الأنشطة الطلابية - ${com?com.replace('لجنة ',''):'كل اللجان'} - ${mon||'كل الفترة'}.docx`,blob);toast('تم إعداد التقرير بصيغة Word ✔');
+ }catch(e){toast(e.message||'تعذّر إنشاء التقرير',1)}
+ finally{btn.disabled=false;btn.textContent='📄 تحميل التقرير (Word)'}}
+async function ensureZipLib(){if(!window.JSZip)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js')}
 
 /* ---------- start ---------- */
 (async function init(){
