@@ -302,7 +302,7 @@ async function checkNotifs(){
    if(t&&x.final&&t.selected)ev.push(['sel:'+x.id,'تم قبولك في '+x.name,'مبروك! تابع موعد الفعالية']);
    if(t&&t.attended&&x.ended&&!t.surveyed)ev.push(['svy:'+x.id+':'+Math.floor(Date.now()/10800000),'تذكير: استبيان '+x.name,'أكمل الاستبيان لتُحتسب لك نقطة المشاركة']);
   }else if(role==='org'){
-   if(x.status==='approved')ev.push(['appr:'+x.id,'تم اعتماد '+x.name,'ظهر للطلبة وتقدر تستقبل المتقدمين']);
+   if(x.status==='approved')ev.push(['appr:'+x.id,'تم اعتماد '+x.name,'ظهر للطلاب وتقدر تستقبل المتقدمين']);
    if(x.status==='changes')ev.push(['chg:'+x.id+':'+x.note,'مطلوب تعديل: '+x.name,x.note]);
    if(x.status==='approved'&&x.applicants>0)ev.push(['app:'+x.id+':'+x.applicants,'متقدمون جدد في '+x.name,'إجمالي المتقدمين: '+x.applicants]);
   }else if(x.status==='pending')ev.push(['pend:'+x.id,'نشاط ينتظر مراجعتك',x.name+' — '+x.committee]);
@@ -336,7 +336,7 @@ function homeHtml(first){
  const up=ACTS.filter(x=>x.date&&x.date>=today).sort((a,b)=>a.date<b.date?-1:1).slice(0,6);
  const rl=(k,ico,t,d,lock)=>`<div class="rc" tabindex="0" role="button" onclick="go('${k}')" onkeydown="if(event.key==='Enter')go('${k}')">${lock?'<span class="lk">🔒 بكود</span>':''}<div class="ico">${ico}</div><div><b>${t}</b><div class="d">${d}</div></div></div>`;
  return `<div class="hero"><h2>كل نشاط يصنع بصمتك،<br>وكل بصمة تستحق التكريم ✨</h2>
- <p>منصة واحدة لتسجيل أنشطة لجان الكلية، متابعة الحضور، ولوحة شرف تكرّم أنشط الطلبة في نهاية كل ترم.</p>
+ <p>منصة واحدة لتسجيل أنشطة لجان الكلية، متابعة الحضور، ولوحة شرف تكرّم أنشط الطلاب في نهاية كل ترم.</p>
  <div class="hs"><div><b data-n="${ACTS.length}">${first?0:ACTS.length}</b><span>نشاط</span></div><div><b data-n="${ap}">${first?0:ap}</b><span>تقديم</span></div><div><b data-n="${at}">${first?0:at}</b><span>حضور مسجّل</span></div></div></div>`
  +PAT+
  `<div class="rl">${rl('student','🎓','أنا طالب','سجّل في الأنشطة، اجمع النقاط، وتابع ترتيبك',false)}${rl('org','📋','منظم لجنة','أنشئ الأنشطة، اختر المشاركين، سجّل الحضور',true)}${rl('admin','📊','مسؤول','اعتماد الأنشطة، التقارير، وقائمة المكرّمين',true)}</div>`
@@ -401,10 +401,10 @@ function staffBtns(x){let h='';
  return h}
 const QN=['عدّلوا وصف الإعلان','غيّروا صورة الإعلان','حدّدوا المكان والميعاد','عدّلوا عدد المقاعد'];
 function addNote(id,t){const el=document.getElementById('rn'+id);if(!el)return;el.value=(el.value?el.value.trim()+'\n':'')+t;el.focus()}
-function reviewBox(x){const ap=x.status==='approved';return `<div class="rv"><b>📝 ملاحظات المسؤول</b><div class="mu" style="margin:2px 0 4px">${ap?'النشاط معتمد. لو طلبت تعديل هيتخفى عن الطلبة لحد ما المنظم يعدّل ويعيد الإرسال.':'اكتب التعديل المطلوب من المنظم، أو اعتمد النشاط.'}</div><div class="fl noprint">${QN.map(t=>`<button class="s" data-t="${t}" onclick="addNote(${x.id},this.dataset.t)">${t}</button>`).join('')}</div><textarea id="rn${x.id}" rows="3" placeholder="اكتب ملاحظتك هنا (مطلوبة عند طلب التعديل)">${esc(x.note||'')}</textarea><div class="act">${ap?'':`<button class="g" onclick="review(${x.id},'approve')">اعتماد ونشر للطلبة</button>`}<button class="${ap?'g':'s'}" onclick="review(${x.id},'changes')">طلب تعديل</button></div></div>`}
+function reviewBox(x){const ap=x.status==='approved';return `<div class="rv"><b>📝 ملاحظات المسؤول</b><div class="mu" style="margin:2px 0 4px">${ap?'النشاط معتمد. لو طلبت تعديل هيتخفى عن الطلاب لحد ما المنظم يعدّل ويعيد الإرسال.':'اكتب التعديل المطلوب من المنظم، أو اعتمد النشاط.'}</div><div class="fl noprint">${QN.map(t=>`<button class="s" data-t="${t}" onclick="addNote(${x.id},this.dataset.t)">${t}</button>`).join('')}</div><textarea id="rn${x.id}" rows="3" placeholder="اكتب ملاحظتك هنا (مطلوبة عند طلب التعديل)">${esc(x.note||'')}</textarea><div class="act">${ap?'':`<button class="g" onclick="review(${x.id},'approve')">اعتماد ونشر للطلاب</button>`}<button class="${ap?'g':'s'}" onclick="review(${x.id},'changes')">طلب تعديل</button></div></div>`}
 let RV={};function toggleRv(id){RV[id]=!RV[id];paintActs()}
 async function review(id,d){const note=(document.getElementById('rn'+id)||{}).value||'';
- const r=await call('admin_review',{p_code:staff,p_act:id,p_decision:d,p_note:note});if(r===FAIL)return;toast(d==='approve'?'تم اعتماد النشاط ونشره للطلبة':'تم إرسال طلب التعديل للمنظم');render()}
+ const r=await call('admin_review',{p_code:staff,p_act:id,p_decision:d,p_note:note});if(r===FAIL)return;toast(d==='approve'?'تم اعتماد النشاط ونشره للطلاب':'تم إرسال طلب التعديل للمنظم');render()}
 function togglePh(id){phOpen[id]=!phOpen[id];render()}
 function chips(list,cur,fn,all){return `<div class="fl noprint"><button class="${!cur?'on':''}" onclick="${fn}('')">${all}</button>${list.map(([v,l])=>`<button class="${cur===v?'on':''}" onclick="${fn}(this.dataset.v)" data-v="${esc(v)}">${l}</button>`).join('')}</div>`}
 function actsHtml(){
@@ -413,7 +413,7 @@ function actsHtml(){
  if(role==='admin'){const c=s=>ACTS.filter(x=>x.status===s).length;
   h+=chips([['pending',`تنتظر المراجعة (${c('pending')})`],['changes',`مطلوب تعديل (${c('changes')})`],['approved',`معتمدة (${c('approved')})`]],sf,'setSf','كل الأنشطة');}
  if(role!=='org')h+=chips(COMMS.map(c=>[c,cIco(c)+' '+c.replace('لجنة ','')]),cf,'setCf','كل اللجان');
- if(role==='org')h+=`<div class="mu" style="margin:6px 0">أنشطة ${esc(SR.committee)} — النشاط الجديد بيتراجع من المسؤول قبل ما يظهر للطلبة.</div>`;
+ if(role==='org')h+=`<div class="mu" style="margin:6px 0">أنشطة ${esc(SR.committee)} — النشاط الجديد بيتراجع من المسؤول قبل ما يظهر للطلاب.</div>`;
  const list=ACTS.filter(x=>(!cf||x.committee===cf)&&(!sf||x.status===sf)).sort((a,b)=>role==='admin'?((a.status==='pending'?0:1)-(b.status==='pending'?0:1)):0);
  return h+(list.map(card).join('')||`<div class="empty"><span class="e">🗓</span>${role==='org'?'لسه معندكش أنشطة. اضغط «نشاط جديد» وابدأ.':'مفيش أنشطة هنا دلوقتي.'}</div>`)}
 async function vActs(){
@@ -514,7 +514,7 @@ function orgPanel(x){
   h+=`<h3>المقبولون وتسجيل الحضور (${t})</h3>${ratioHtml(t,m)}`;
   h+=sel.length?L.map((s,i)=>s.selected?`<div class="ap ${s.attended?'on':''}" role="checkbox" aria-checked="${s.attended}" tabindex="0" onclick="markAtt(${x.id},${i},${!s.attended})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();markAtt(${x.id},${i},${!s.attended})}"><span class="chk">${ic('check')}</span><div class="ai"><b>${esc(s.name)}</b><span>${esc(s.code)} · ${s.mem?'عضو لجنة':'غير عضو'}</span></div><span class="tag ${s.attended?'ok':'wt'}">${s.attended?'حضر':'لم يسجَّل'}</span></div>`:'').join(''):'';
   h+=x.ended?`<div class="note" style="background:#e3f4e8;border-color:#3f8f4f;color:#14633f">🏁 انتهت الفعالية، والاستبيان مفتوح للحاضرين.</div><div class="act"><button class="s" onclick="setEnded(${x.id},false)">قفل الاستبيان</button></div>`
-   :`<div class="rv"><b>بعد ما تخلص الفعالية</b><p class="mu" style="margin:2px 0 6px">اضغط الزرار ده فيفتح استبيان التقييم للطلبة اللي حضروا، وتقدر ترفع صور الفعالية.</p><div class="act"><button class="g" onclick="setEnded(${x.id},true)">🏁 انتهت الفعالية، افتح الاستبيان</button><button class="s" onclick="reopenSel(${x.id})">تعديل الاختيار</button></div></div>`;
+   :`<div class="rv"><b>بعد ما تخلص الفعالية</b><p class="mu" style="margin:2px 0 6px">اضغط الزرار ده فيفتح استبيان التقييم للطلاب اللي حضروا، وتقدر ترفع صور الفعالية.</p><div class="act"><button class="g" onclick="setEnded(${x.id},true)">🏁 انتهت الفعالية، افتح الاستبيان</button><button class="s" onclick="reopenSel(${x.id})">تعديل الاختيار</button></div></div>`;
  }
  if(x.final)h+=x.ended?`<h3 style="margin-top:14px">رفع صور الفعالية</h3><input type="file" accept="image/*" multiple onchange="upl(${x.id},this.files)">`:`<p class="mu" style="margin-top:12px">📷 رفع الصور بيفتح بعد ما تعلن انتهاء الفعالية.</p>`;
  h+=`<div class="act"><button class="dg" onclick="delAct(${x.id})">${delArm===x.id?'⚠ اضغط تاني للتأكيد (الحذف نهائي)':'🗑 حذف النشاط'}</button></div></div>`;
@@ -538,14 +538,14 @@ async function vNew(){
  const adm=role==='admin';
  return `<div class="card"><h2 style="margin-top:4px">${x?'تعديل النشاط':'نشاط جديد'}</h2>
  ${x&&x.status==='changes'&&x.note?`<div class="note"><b>📝 ملاحظات المسؤول:</b> ${esc(x.note)}</div>`:''}
- <p class="mu">${adm?'النشاط اللي بينشئه المسؤول بيتنشر مباشرة.':'بعد الحفظ بيروح للمسؤول للمراجعة، وبيظهر للطلبة بعد الاعتماد.'}</p>
+ <p class="mu">${adm?'النشاط اللي بينشئه المسؤول بيتنشر مباشرة.':'بعد الحفظ بيروح للمسؤول للمراجعة، وبيظهر للطلاب بعد الاعتماد.'}</p>
  <fieldset class="fs"><legend>بيانات النشاط</legend>
  <input id="n" placeholder="اسم النشاط" value="${v('name')}">
  ${adm?`<select id="c" ${x?'disabled':''}>${COMMS.map(c=>`<option ${x&&x.committee===c?'selected':''}>${c}</option>`).join('')}</select>`:`<div style="margin:6px 0"><span class="chip" style="--cc:${cCol(SR.committee)}">${cIco(SR.committee)} ${esc(SR.committee)}</span></div>`}
  <label class="mu">تاريخ الإعلان</label><input id="an" type="date" value="${v('ann')}"><label class="mu">تاريخ الحدث</label><input id="d" type="date" value="${v('date')}"><input id="p" placeholder="المكان" value="${x&&x.place!=='—'?v('place'):''}">
  <label class="mu">عدد المقاعد</label><input id="k" type="number" min="1" value="${x?x.cap:30}"><div class="tag ok" style="margin:6px 0">⭐ المشاركة في أي نشاط = نقطة واحدة (ثابتة)</div>
  <textarea id="e" rows="2" placeholder="تفاصيل داخلية للمسؤول (اختياري)">${v('desc')}</textarea></fieldset>
- <fieldset class="fs ad"><legend>📣 إعلان عن النشاط</legend><p class="mu" style="margin:6px 0">ده اللي هيظهر للطلبة في صفحة الأنشطة.</p>
+ <fieldset class="fs ad"><legend>📣 إعلان عن النشاط</legend><p class="mu" style="margin:6px 0">ده اللي هيظهر للطلاب في صفحة الأنشطة.</p>
  <textarea id="ad" rows="4" placeholder="اكتب وصف الإعلان: إيه النشاط، هيفيد مين، وإيه المطلوب من الطالب…">${v('ad_desc')}</textarea>
  <label class="up" for="pf"><b>🖼 صورة الإعلان</b><div class="mu">اضغط لاختيار صورة (بتتصغّر تلقائيًا)</div><input id="pf" type="file" accept="image/*" onchange="pickPoster(this.files)"><div id="pv">${FP.src?`<img src="${esc(FP.src)}" alt="معاينة الإعلان">`:''}</div></label>
  ${FP.src?'<button class="s" onclick="rmPoster()">إزالة الصورة</button>':''}</fieldset>
@@ -617,7 +617,7 @@ async function vRep(){
  <div class="pr">تقرير الأنشطة الطلابية${OR?' — '+esc(SR.committee):''} — ${new Date().toISOString().slice(0,10)}</div><div class="po">${PAT}</div>
  <div class="stats"><div class="stat"><b>${AA.length}</b>نشاط معتمد</div><div class="stat"><b>${ap}</b>تقديمات</div><div class="stat"><b>${pctOf(at,se)}%</b>نسبة الحضور (من المقبولين)</div><div class="stat"><b>${se?pctOf(sm,se)+'% : '+(100-pctOf(sm,se))+'%':'—'}</b>أعضاء : غير أعضاء</div><div class="stat"><b style="font-size:16px">${top&&top[1]>0?esc(top[0]):'—'}</b>أنشط لجنة</div></div>
  <div class="card tw"><table><tr><th>النشاط</th><th>اللجنة</th><th>تاريخ الإعلان</th><th>تاريخ الحدث</th><th>متقدمون</th><th>مقبولون</th><th>أعضاء : غير أعضاء</th><th>حضور</th></tr>${AA.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.committee)}</td><td>${esc(dv(x.ann))}</td><td>${esc(dv(x.date))}</td><td>${x.applicants}</td><td>${x.selected}</td><td>${ratioTxt(x)}</td><td>${x.attended}</td></tr>`).join('')}</table></div>
- <div class="card tw"><h2 style="margin-top:4px">حسب اللجنة</h2><table><tr><th>اللجنة</th><th>أنشطة</th><th>متقدمون</th><th>حضور</th></tr>${COMMS.map(c=>{const a=AA.filter(x=>x.committee===c);return `<tr><td>${c}</td><td>${a.length}</td><td>${a.reduce((n,x)=>n+x.applicants,0)}</td><td>${bc[c]}</td></tr>`}).join('')}</table></div>
+ ${OR?'':`<div class="card tw"><h2 style="margin-top:4px">حسب اللجنة</h2><table><tr><th>اللجنة</th><th>أنشطة</th><th>متقدمون</th><th>حضور</th></tr>${COMMS.map(c=>{const a=AA.filter(x=>x.committee===c);return `<tr><td>${c}</td><td>${a.length}</td><td>${a.reduce((n,x)=>n+x.applicants,0)}</td><td>${bc[c]}</td></tr>`}).join('')}</table></div>`}
  ${AA.filter(x=>PH[x.id]&&PH[x.id].length).map(x=>`<div class="card"><b>صور: ${esc(x.name)}</b><div class="gal">${PH[x.id].map(p=>`<div class="ph"><img src="${esc(p.data)}" alt=""></div>`).join('')}</div></div>`).join('')}
  ${OR?'':`<div class="card tw"><h2 style="margin-top:4px">الطلاب المسجلون (${STU.length})</h2><table><tr><th>الاسم</th><th>الكود</th><th>المستوى</th><th>التليفون</th><th>الإيميل</th><th>اللجان</th><th>النقط</th></tr>${STU.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.code)}</td><td>${esc(s.level)}</td><td>${esc(s.phone)}</td><td>${esc(s.email)}</td><td>${esc(memText(s))}</td><td>${s.pts}</td></tr>`).join('')}</table></div>
  <div class="card"><h2 style="margin-top:4px">🎖 المكرّمون</h2>${hon.map((s,i)=>`<div>${['🥇','🥈','🥉'][i]} ${esc(s.name)} — ${s.pts} نقطة</div>`).join('')||'<div class="mu">لا توجد نقاط بعد</div>'}</div>`}
